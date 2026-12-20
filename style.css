@@ -9,7 +9,10 @@ button, input { font: inherit; }
 .side-tools:first-child { grid-column: 1; grid-row: 1; }
 .tool-button { width: 18px; height: 18px; padding: 0; border: 1px solid #d4d4d4; border-radius: 3px; background: linear-gradient(#fff, #e3e3e3); color: #d28a17; font-size: 13px; line-height: 16px; cursor: pointer; box-shadow: 0 1px 1px #bbb; }
 .tool-button:hover, .tool-button.active { background: #fff3d6; border-color: #e4b658; }
-.now-playing { height: 82px; padding: 6px 12px 0; border-bottom: 1px solid #d8d8d8; }
+.now-playing { position: relative; height: 82px; padding: 6px 12px 0; border-bottom: 1px solid #d8d8d8; }
+.connection-status { position: absolute; top: 5px; right: 8px; max-width: 145px; overflow: hidden; color: #4e7b45; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.connection-status[data-state="error"] { color: #a33a2e; }
+.connection-status[data-state="connected"] { color: #398041; }
 .track-heading { text-align: center; line-height: 20px; height: 34px; overflow: hidden; }
 .track-title, .track-subtitle { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .track-title { font-size: 17px; }
@@ -22,7 +25,9 @@ button, input { font: inherit; }
 .control-row { height: 77px; display: flex; align-items: center; padding: 0 9px 0 17px; gap: 12px; }
 .transport-controls { display: flex; align-items: center; gap: 10px; }
 .round-control { width: 41px; height: 41px; padding: 0; flex: 0 0 auto; border: 1px solid #999; border-radius: 50%; color: #f7f7f7; background: radial-gradient(ellipse at 35% 25%, #777 0%, #333 48%, #080808 78%, #777 100%); box-shadow: 0 1px 2px #777; font-size: 20px; font-weight: 700; line-height: 39px; cursor: pointer; text-shadow: 0 -1px #111; }
-.round-control:hover { filter: brightness(1.2); }
+.round-control:hover:not(:disabled) { filter: brightness(1.2); }
+.round-control:disabled, input:disabled { cursor: not-allowed; }
+.round-control:disabled { opacity: .55; }
 .round-control:active { transform: translateY(1px); }
 .shuffle { font-size: 25px; }
 .film-control { width: 39px; height: 42px; padding: 0; flex: 0 0 auto; border: 1px solid #78858b; color: #62c5e5; background: linear-gradient(90deg, #1b343e, #070d12 20%, #2a5966 80%, #0a1619); font-size: 37px; line-height: 38px; text-shadow: 1px 1px #222; cursor: pointer; }

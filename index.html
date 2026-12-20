@@ -22,30 +22,31 @@
       <section class="player" aria-label="VLC-style media player">
         <div class="now-playing">
           <div class="track-heading">
-            <span class="track-title" id="track-title">Suno Ganpati Bappa Morya 8K Full Song — Judwaa 2 — Varun Dhawan</span>
-            <span class="track-subtitle" id="track-subtitle">Jacqueline — Taapsee — Sajid-Wajid (4K_60FPS).webm</span>
+            <span class="track-title" id="track-title">Connecting to VLC…</span>
+            <span class="track-subtitle" id="track-subtitle">Waiting for live player status</span>
           </div>
+          <div class="connection-status" id="connection-status" role="status" aria-live="polite">Connecting to VLC…</div>
           <div class="time-row">
-            <span id="elapsed">00:01:08</span>
-            <span id="duration">00:04:01</span>
+            <span id="elapsed">--:--</span>
+            <span id="duration">--:--</span>
           </div>
-          <input class="seek-slider" id="seek" type="range" min="0" max="241" value="68" aria-label="Seek through track">
+          <input class="seek-slider" id="seek" type="range" min="0" max="100" value="0" aria-label="Current VLC playback position" disabled>
         </div>
 
         <div class="control-row">
           <div class="transport-controls" aria-label="Playback controls">
-            <button class="round-control" id="previous" type="button" aria-label="Previous track" title="Previous">|◀</button>
-            <button class="round-control" id="play-pause" type="button" aria-label="Pause" title="Pause">Ⅱ</button>
-            <button class="round-control" id="next" type="button" aria-label="Next track" title="Next">▶|</button>
-            <button class="round-control" id="eject" type="button" aria-label="Open media (demo)" title="Open media">⏏</button>
-            <button class="round-control" id="stop" type="button" aria-label="Stop" title="Stop">■</button>
-            <button class="round-control shuffle" id="shuffle" type="button" aria-label="Toggle shuffle" title="Shuffle">◆</button>
+            <button class="round-control" id="previous" type="button" aria-label="Previous track (not connected yet)" title="Previous (not connected yet)" disabled>|◀</button>
+            <button class="round-control" id="play-pause" type="button" aria-label="Play or pause (not connected yet)" title="Play or pause (not connected yet)" disabled>Ⅱ</button>
+            <button class="round-control" id="next" type="button" aria-label="Next track (not connected yet)" title="Next (not connected yet)" disabled>▶|</button>
+            <button class="round-control" id="eject" type="button" aria-label="Open media (not connected yet)" title="Open media (not connected yet)" disabled>⏏</button>
+            <button class="round-control" id="stop" type="button" aria-label="Stop (not connected yet)" title="Stop (not connected yet)" disabled>■</button>
+            <button class="round-control shuffle" id="shuffle" type="button" aria-label="Shuffle (not connected yet)" title="Shuffle (not connected yet)" disabled>◆</button>
             <button class="film-control" type="button" aria-label="Video view" title="Video view"><span>▥</span></button>
           </div>
           <div class="volume-control">
-            <input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume">
+            <input id="volume" type="range" min="0" max="256" value="0" aria-label="Current VLC volume (raw value)" disabled>
             <span class="speaker" aria-hidden="true">◀))</span>
-            <output id="volume-value" for="volume">80%</output>
+            <output id="volume-value" for="volume">--</output>
           </div>
           <div class="cone" role="img" aria-label="Stylized traffic cone inspired by VLC logo">
             <div class="cone-tip"></div><div class="cone-body"><i></i><b></b></div><div class="cone-base"></div>
@@ -71,7 +72,7 @@
       </section>
     </div>
 
-    <footer class="page-footer">VLC-inspired Web Interface <span>·</span> learning project <span>·</span> no connection to VLC is active</footer>
+    <footer class="page-footer">VLC-inspired Web Interface <span>·</span> live status is read-only; playback controls are not connected yet</footer>
   </main>
   <script src="script.js"></script>
 </body>
