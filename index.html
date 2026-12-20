@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeeee">
+  <title>VLC Web Interface</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <div class="player-layout">
+      <aside class="side-tools" aria-label="Player tools">
+        <button class="tool-button active" type="button" title="Playlist" aria-label="Playlist">▤</button>
+        <button class="tool-button" type="button" title="Media information" aria-label="Media information">▣</button>
+        <button class="tool-button" type="button" title="Audio" aria-label="Audio">♫</button>
+        <button class="tool-button" type="button" title="Repeat" aria-label="Repeat">↔</button>
+        <button class="tool-button" type="button" title="Equalizer" aria-label="Equalizer">▥</button>
+        <button class="tool-button" type="button" title="Tools" aria-label="Tools">⚙</button>
+      </aside>
+
+      <section class="player" aria-label="VLC-style media player">
+        <div class="now-playing">
+          <div class="track-heading">
+            <span class="track-title" id="track-title">Suno Ganpati Bappa Morya 8K Full Song — Judwaa 2 — Varun Dhawan</span>
+            <span class="track-subtitle" id="track-subtitle">Jacqueline — Taapsee — Sajid-Wajid (4K_60FPS).webm</span>
+          </div>
+          <div class="time-row">
+            <span id="elapsed">00:01:08</span>
+            <span id="duration">00:04:01</span>
+          </div>
+          <input class="seek-slider" id="seek" type="range" min="0" max="241" value="68" aria-label="Seek through track">
+        </div>
+
+        <div class="control-row">
+          <div class="transport-controls" aria-label="Playback controls">
+            <button class="round-control" id="previous" type="button" aria-label="Previous track" title="Previous">|◀</button>
+            <button class="round-control" id="play-pause" type="button" aria-label="Pause" title="Pause">Ⅱ</button>
+            <button class="round-control" id="next" type="button" aria-label="Next track" title="Next">▶|</button>
+            <button class="round-control" id="eject" type="button" aria-label="Open media (demo)" title="Open media">⏏</button>
+            <button class="round-control" id="stop" type="button" aria-label="Stop" title="Stop">■</button>
+            <button class="round-control shuffle" id="shuffle" type="button" aria-label="Toggle shuffle" title="Shuffle">◆</button>
+            <button class="film-control" type="button" aria-label="Video view" title="Video view"><span>▥</span></button>
+          </div>
+          <div class="volume-control">
+            <input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume">
+            <span class="speaker" aria-hidden="true">◀))</span>
+            <output id="volume-value" for="volume">80%</output>
+          </div>
+          <div class="cone" role="img" aria-label="Stylized traffic cone inspired by VLC logo">
+            <div class="cone-tip"></div><div class="cone-body"><i></i><b></b></div><div class="cone-base"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-tools playlist-tools" aria-label="Playlist tools">
+        <button class="tool-button" id="shuffle-list" type="button" title="Shuffle playlist" aria-label="Shuffle playlist">⤨</button>
+        <button class="tool-button" type="button" title="Playlist options" aria-label="Playlist options">⊕</button>
+        <button class="tool-button" type="button" title="Go back" aria-label="Go back">↶</button>
+        <button class="tool-button" id="clear-list" type="button" title="Clear playlist" aria-label="Clear playlist">▤</button>
+        <button class="tool-button" type="button" title="Add media (demo)" aria-label="Add media">＋</button>
+        <button class="tool-button" type="button" title="Play selected" aria-label="Play selected">▶</button>
+        <button class="tool-button" type="button" title="History" aria-label="History">◷</button>
+      </aside>
+
+      <section class="playlist-panel" aria-label="Playlist">
+        <div class="tree-root"><span class="disclosure">▾</span><span class="folder-icon">📁</span></div>
+        <div class="playlist-heading"><span class="disclosure">▾</span><span class="folder-icon">📂</span><strong>Playlist</strong></div>
+        <ol class="track-list" id="track-list" aria-label="Tracks"></ol>
+        <div class="playlist-status" id="playlist-status">8 items</div>
+      </section>
+    </div>
+
+    <footer class="page-footer">VLC-inspired Web Interface <span>·</span> learning project <span>·</span> no connection to VLC is active</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
