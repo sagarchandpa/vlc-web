@@ -56,34 +56,6 @@ function applyStatus(data) {
   connectionStatus.dataset.state = "connected";
 }
 
-function flattenPlaylist(node, entries = []) {
-  if (!node || typeof node !== "object") return entries;
-  if (node.type === "leaf") {
-    entries.push(node);
-    return entries;
-  }
-  if (Array.isArray(node.children)) {
-    for (const child of node.children) flattenPlaylist(child, entries);
-  }
-  return entries;
-}
-
-function renderPlaylist(entries) {
-  const fragment = document.createDocumentFragment();
-  for (const track of entries) {
-    const item = document.createElement("li");
-    item.className = `track-item${track.current ? " selected" : ""}`;
-    item.textContent = track.name || "Untitled media";
-    item.title = track.name || "Untitled media";
-    if (track.current) {
-      item.setAttribute("aria-current", "true");
-    }
-    fragment.append(item);
-  }
-  list.replaceChildren(fragment);
-  playlistStatus.textContent = `${entries.length} item${entries.length === 1 ? "" : "s"} · live VLC playlist`;
-}
-
 let statusRequestInFlight = false;
 async function refreshVlcStatus() {
   if (statusRequestInFlight) return;
@@ -101,24 +73,6 @@ async function refreshVlcStatus() {
     showConnectionError(error.message || "Could not reach VLC API");
   } finally {
     statusRequestInFlight = false;
-  }
-}
-
-let playlistRequestInFlight = false;
-async function refreshVlcPlaylist() {
-  if (playlistRequestInFlight) return;
-  playlistRequestInFlight = true;
-  try {
-    const response = await fetch("/vlc/requests/playlist.json", { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`VLC playlist API returned HTTP ${response.status}`);
-    }
-    const playlist = await response.json();
-    renderPlaylist(flattenPlaylist(playlist));
-  } catch (error) {
-    playlistStatus.textContent = error.message || "Could not load VLC playlist";
-  } finally {
-    playlistRequestInFlight = false;
   }
 }
 
