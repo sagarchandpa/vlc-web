@@ -72,6 +72,11 @@
       <section class="playlist-panel" aria-label="Playlist">
         <div class="tree-root"><span class="disclosure">▾</span><span class="folder-icon">📁</span></div>
         <div class="playlist-heading"><span class="disclosure">▾</span><span class="folder-icon">📂</span><strong>Playlist</strong></div>
+        <div class="playlist-search-wrap">
+          <label class="playlist-search-label" for="playlist-search">Search tracks</label>
+          <input class="playlist-search" id="playlist-search" type="search" placeholder="Search playlist…" aria-keyshortcuts="Control+K">
+          <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+        </div>
         <ol class="track-list" id="track-list" aria-label="Tracks"></ol>
         <div class="playlist-status" id="playlist-status" role="status" aria-live="polite">Loading playlist…</div>
       </section>

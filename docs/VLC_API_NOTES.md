@@ -21,5 +21,8 @@ The app is served through Vite on port 5173. Its `/vlc` proxy targets VLC at `ht
 - In the app, the `plid_` prefix is removed and the numeric ID is sent as the `id` query parameter. The response's `currentplid` drives the current-row highlight; an unexpected ID mismatch is logged to DevTools Console.
 - Playlist row activation supports click, Enter, and Space. This is the only playback interaction currently wired up.
 
+## Local playlist search
+Search matches track names in the already-loaded list, case-insensitively. Filtering is entirely client-side and makes no additional VLC API calls. `Ctrl+K` (and `Cmd+K` on Mac) focuses/selects the search input.
+
 ## Explicitly not implemented
 No playlist polling, database, other transport controls, or additional VLC commands have been added.

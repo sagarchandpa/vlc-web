@@ -8,6 +8,7 @@ const volumeValue = document.querySelector("#volume-value");
 const connectionStatus = document.querySelector("#connection-status");
 const list = document.querySelector("#track-list");
 const playlistStatus = document.querySelector("#playlist-status");
+const playlistSearch = document.querySelector("#playlist-search");
 
 function formatTime(value) {
   const seconds = Math.max(0, Math.floor(Number(value) || 0));
@@ -73,6 +74,26 @@ async function refreshVlcStatus() {
     showConnectionError(error.message || "Could not reach VLC API");
   } finally {
     statusRequestInFlight = false;
+  }
+}
+
+function filterPlaylistRows() {
+  const query = playlistSearch.value.trim().toLocaleLowerCase();
+  const rows = Array.from(list.querySelectorAll(".track-item"));
+  let visibleCount = 0;
+
+  for (const row of rows) {
+    const matches = row.textContent.toLocaleLowerCase().includes(query);
+    row.hidden = !matches;
+    if (matches) visibleCount += 1;
+  }
+
+  if (!query) {
+    playlistStatus.textContent = `${rows.length} ${rows.length === 1 ? "item" : "items"}`;
+  } else if (visibleCount === 0) {
+    playlistStatus.textContent = `No matches · ${rows.length} items`;
+  } else {
+    playlistStatus.textContent = `${visibleCount} of ${rows.length} items`;
   }
 }
 
@@ -171,7 +192,7 @@ async function loadVlcPlaylist() {
     }
 
     list.replaceChildren(fragment);
-    playlistStatus.textContent = `${tracks.length} ${tracks.length === 1 ? "item" : "items"}`;
+    filterPlaylistRows();
   } catch (error) {
     list.replaceChildren();
     playlistStatus.textContent = "Playlist unavailable";
@@ -203,4 +224,13 @@ themeToggle.addEventListener("click", () => {
   const nextTheme = currentTheme === "dark" ? "light" : "dark";
   window.localStorage.setItem("vlc-web-theme", nextTheme);
   applyTheme(nextTheme);
+});
+
+playlistSearch.addEventListener("input", filterPlaylistRows);
+window.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    playlistSearch.focus();
+    playlistSearch.select();
+  }
 });

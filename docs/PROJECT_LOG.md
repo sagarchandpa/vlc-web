@@ -15,8 +15,8 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 2. Connected read-only status UI during earlier development; status polling was later disabled while focusing on the playlist.
 3. Inspected VLC's `playlist_jstree.xml` response and rendered track names from the `Playlist` branch. The `Media Library` branch and local file URIs are excluded. The current track is highlighted.
 4. Made the layout full-width and viewport-height; the playlist list scrolls internally rather than scrolling the whole page.
-5. Added playlist click-to-play using VLC's `pl_play` request. Rows also support Enter and Space; returned `currentplid` updates the current highlight.
-6. The user confirmed the playlist display and click interaction work, and committed/pushed the interaction change.
+5. Added playlist click-to-play using VLC's `pl_play` request. Rows also support Enter and Space; returned `currentplid` updates the current highlight. The user confirmed this works and committed/pushed the change.
+6. Added client-side playlist search and `Ctrl+K` / `Cmd+K` focus shortcut. Search filters loaded names only; it does not request VLC again.
 
 ## Next
-Verify the click request and current-row highlight in DevTools. Then choose the next single interaction before implementation.
+Verify search filtering and the keyboard shortcut, then choose the next single interaction before implementation.
