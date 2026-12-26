@@ -12,7 +12,7 @@ const playlistSearch = document.querySelector("#playlist-search");
 const previousButton = document.querySelector("#previous");
 const playPauseButton = document.querySelector("#play-pause");
 const nextButton = document.querySelector("#next");
-const fullscreenButton = document.querySelector("#fullscreen");
+const fullscreenButton = document.querySelector("#fullscreen-toggle");
 
 function formatTime(value) {
   const seconds = Math.max(0, Math.floor(Number(value) || 0));
