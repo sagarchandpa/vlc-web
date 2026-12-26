@@ -9,14 +9,17 @@
 - Keyboard shortcuts: `P` = previous, `N` = next, `F` = fullscreen toggle, and Space = play/pause. They are ignored while typing in form/editable fields or when browser/system modifiers are held.
 - Fullscreen uses VLC's verified `fullscreen` status.xml command; the icon switches between enter/exit fullscreen based on response state, with a local toggle fallback if the response omits that field.
 - Status JSON polling is enabled immediately on load and repeats at the selected 1, 2, or 3 second cadence (default 2 seconds, remembered in local storage). The selector resets the schedule without overlapping recurring fetches.
-- Status polling updates displayed title, playback state, elapsed/duration, progress fill, and VLC's reported volume. Seek and volume sliders stay read-only until their write command requests are verified.
+- Status polling updates displayed title, playback state, elapsed/duration, progress fill, and VLC's reported volume. Seek and volume sliders send their observed commands on change/release and reconcile after a status response.
 
 ## Verify
 1. Open the app through Vite on port 5173 and hard-reload.
 2. Verify search filtering and Ctrl+K/Cmd+K focus.
 3. Test previous, play/pause, next, and playlist-row play; confirm the highlighted current row follows `currentplid`.
-4. In Network, confirm `status.json` refreshes at the chosen interval and never overlap; transport requests still happen only after a button, shortcut, or row activation.
-5. Confirm other controls remain inactive and only the playlist scrolls.
+4. In Network, confirm `status.json` refreshes at the chosen interval and never overlap.
+5. Drag and keyboard-adjust the progress slider; verify `command=seek` uses the corresponding percentage.
+6. Drag and keyboard-adjust volume; verify `command=volume` uses the slider's integer value.
+7. Confirm an in-progress drag is not overwritten by polling, and that the next status response reconciles the values.
+8. Confirm remaining unimplemented controls stay inactive and only the playlist scrolls.
 
 ## Next
-Choose the next interaction only after this transport group is verified. Before adding another VLC command, inspect its actual request and response in VLC's interface.
+Verify seeking and volume interaction before selecting the next feature. Inspect actual VLC requests before adding any further commands.

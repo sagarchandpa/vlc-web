@@ -14,6 +14,8 @@ const playPauseButton = document.querySelector("#play-pause");
 const nextButton = document.querySelector("#next");
 const fullscreenButton = document.querySelector("#fullscreen-toggle");
 const pollRateSelect = document.querySelector("#poll-rate");
+let isSeekInteracting = false;
+let isVolumeInteracting = false;
 
 function formatTime(value) {
   const seconds = Math.max(0, Math.floor(Number(value) || 0));
@@ -41,18 +43,25 @@ function applyStatus(data) {
 
   title.textContent = filename;
   subtitle.textContent = `${version} · ${state}`;
-  elapsed.textContent = formatTime(currentSeconds);
+  if (!isSeekInteracting) elapsed.textContent = formatTime(currentSeconds);
   duration.textContent = formatTime(totalSeconds);
 
   seek.max = String(Math.max(totalSeconds, 1));
-  seek.value = String(Math.min(currentSeconds, totalSeconds || currentSeconds));
-  setSliderFill(seek, totalSeconds);
+  if (!isSeekInteracting) {
+    seek.value = String(Math.min(currentSeconds, totalSeconds || currentSeconds));
+    seek.setAttribute("aria-valuetext", formatTime(currentSeconds));
+    setSliderFill(seek, totalSeconds);
+  }
 
   if (Number.isFinite(rawVolume)) {
-    volume.value = String(Math.max(Number(volume.min), Math.min(rawVolume, Number(volume.max))));
-    volumeValue.textContent = `${rawVolume} (VLC value)`;
-    volumeValue.value = `${rawVolume} (VLC value)`;
-    setSliderFill(volume, Number(volume.max));
+    if (!isVolumeInteracting) {
+      volume.value = String(Math.max(Number(volume.min), Math.min(rawVolume, Number(volume.max))));
+      setSliderFill(volume, Number(volume.max));
+    }
+    if (!isVolumeInteracting) {
+      volumeValue.textContent = `${rawVolume} (VLC value)`;
+      volumeValue.value = `${rawVolume} (VLC value)`;
+    }
   } else {
     volumeValue.textContent = "unavailable";
     volumeValue.value = "unavailable";
@@ -62,25 +71,82 @@ function applyStatus(data) {
   connectionStatus.dataset.state = "connected";
 }
 
-let statusRequestInFlight = false;
+let statusRequestPromise = null;
 async function refreshVlcStatus() {
-  if (statusRequestInFlight) return;
-  statusRequestInFlight = true;
-  try {
-    const response = await fetch("/vlc/requests/status.json", { cache: "no-store" });
-    if (!response.ok) {
-      const reason = response.status === 401 || response.status === 403
-        ? "VLC API authentication required"
-        : `VLC API returned HTTP ${response.status}`;
-      throw new Error(reason);
+  if (statusRequestPromise) return statusRequestPromise;
+  statusRequestPromise = (async () => {
+    try {
+      const response = await fetch("/vlc/requests/status.json", { cache: "no-store" });
+      if (!response.ok) {
+        const reason = response.status === 401 || response.status === 403
+          ? "VLC API authentication required"
+          : `VLC API returned HTTP ${response.status}`;
+        throw new Error(reason);
+      }
+      applyStatus(await response.json());
+    } catch (error) {
+      showConnectionError(error.message || "Could not reach VLC API");
+    } finally {
+      statusRequestPromise = null;
     }
-    applyStatus(await response.json());
+  })();
+  return statusRequestPromise;
+}
+
+async function sendSliderCommand(command, value) {
+  try {
+    const params = new URLSearchParams({ command, val: String(value) });
+    const response = await fetch(`/vlc/requests/status.xml?${params}`, {
+      method: "GET",
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      throw new Error(`VLC ${command} command returned HTTP ${response.status}`);
+    }
+    const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+    if (xml.querySelector("parsererror")) {
+      throw new Error(`VLC returned invalid XML after the ${command} command`);
+    }
+    applyTransportResponse(xml);
   } catch (error) {
-    showConnectionError(error.message || "Could not reach VLC API");
+    console.error(`Could not send VLC ${command} command:`, error);
   } finally {
-    statusRequestInFlight = false;
+    // Let any status fetch that started before this command finish while the thumb is protected,
+    // then fetch fresh status after clearing the interaction flag to avoid stale snap-back.
+    if (statusRequestPromise) await statusRequestPromise;
+    if (command === "seek") isSeekInteracting = false;
+    if (command === "volume") isVolumeInteracting = false;
+    await refreshVlcStatus();
   }
 }
+
+seek.addEventListener("input", () => {
+  isSeekInteracting = true;
+  const previewSeconds = Number(seek.value);
+  elapsed.textContent = formatTime(previewSeconds);
+  seek.setAttribute("aria-valuetext", formatTime(previewSeconds));
+  setSliderFill(seek, Number(seek.max));
+});
+seek.addEventListener("change", () => {
+  const durationSeconds = Number(seek.max);
+  if (durationSeconds <= 0) {
+    isSeekInteracting = false;
+    return;
+  }
+  const percent = Math.max(0, Math.min(100, Math.round((Number(seek.value) / durationSeconds) * 100)));
+  sendSliderCommand("seek", `${percent}%`);
+});
+volume.addEventListener("input", () => {
+  isVolumeInteracting = true;
+  const value = Math.round(Number(volume.value));
+  volumeValue.textContent = `${value} (pending)`;
+  volumeValue.value = `${value} (pending)`;
+  setSliderFill(volume, Number(volume.max));
+});
+volume.addEventListener("change", () => {
+  const value = Math.round(Number(volume.value));
+  sendSliderCommand("volume", value);
+});
 
 const savedPollRate = window.localStorage.getItem("vlc-web-poll-rate");
 const allowedPollRates = new Set(["1", "2", "3"]);

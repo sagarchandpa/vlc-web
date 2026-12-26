@@ -52,7 +52,7 @@
             <span id="elapsed">--:--</span>
             <span id="duration">--:--</span>
           </div>
-          <input class="seek-slider" id="seek" type="range" min="0" max="100" value="0" aria-label="Current VLC playback position" disabled>
+          <input class="seek-slider" id="seek" type="range" min="0" max="100" value="0" aria-label="Seek playback position" aria-valuetext="00:00">
         </div>
 
         <div class="control-row">
@@ -67,7 +67,7 @@
             <button class="film-control" type="button" aria-label="Video view" title="Video view"><span>▥</span></button>
           </div>
           <div class="volume-control">
-            <input id="volume" type="range" min="0" max="256" value="0" aria-label="Current VLC volume (raw value)" disabled>
+            <input id="volume" type="range" min="0" max="256" value="0" aria-label="VLC volume">
             <span class="speaker" aria-hidden="true">◀))</span>
             <output id="volume-value" for="volume">--</output>
           </div>

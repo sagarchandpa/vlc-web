@@ -21,7 +21,8 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 8. Added `P` (previous) and `N` (next) keyboard shortcuts; typing fields and modifier combinations are ignored.
 9. Added custom SVG fullscreen/exit-fullscreen control using VLC's verified `fullscreen` command and the `F` shortcut.
 10. Added Space as a play/pause shortcut using the existing `pl_pause` command; typing fields and modifier combinations remain excluded.
-11. Enabled configurable status.json refresh at 1, 2, or 3 seconds (2 seconds default, persisted locally). Live status refreshes displayed progress and volume; sliders remain read-only pending verification of their write commands.
+11. Enabled configurable status.json refresh at 1, 2, or 3 seconds (2 seconds default, persisted locally). Live status refreshes displayed progress and volume.
+12. Wired seek and volume sliders to user-observed VLC commands. Seek sends a rounded percentage; volume sends the raw integer. Changes commit on slider change/release, and status refresh reconciles afterward.
 
 ## Next
 Verify the three transport controls and confirm Network shows no periodic status requests. Then choose the next interaction.

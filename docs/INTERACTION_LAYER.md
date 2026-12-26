@@ -1,0 +1,24 @@
+# Progress and volume interaction layer
+
+## Current state
+- `/requests/status.json` is fetched immediately, then on the user-selected 1-, 2-, or 3-second cadence (2 seconds by default).
+- Live status updates elapsed time, duration, progress fill, and VLC's raw volume value.
+- The progress slider previews while moving and commits one seek command on release/change. Seek converts the selected time into a rounded percentage.
+- The volume slider previews while moving and commits the raw integer value on release/change.
+- Polling responses do not move a slider thumb while that slider is being manipulated. After a command completes, one status fetch reconciles the display.
+
+## Verified VLC requests
+
+| Control | Method and path/query | Response |
+|---|---|---|
+| Seek | `GET /requests/status.xml?command=seek&val=42%` | `200 OK` |
+| Volume | `GET /requests/status.xml?command=volume&val=97` | `200 OK` |
+
+The app routes requests through `/vlc/requests/status.xml` and uses URL query encoding. Seek values are percentage strings; volume values are integer raw VLC units.
+
+## Verification checklist
+- [ ] Drag and keyboard-adjust seek; verify the request's `val` matches the selected progress percentage.
+- [ ] Drag and keyboard-adjust volume; verify the request's `val` matches the selected raw volume integer.
+- [ ] Status refreshes during a drag do not move the active thumb unexpectedly.
+- [ ] Existing polling cadence choices (1/2/3 seconds, default 2) still work.
+- [ ] No extra polling loops or overlapping status requests are introduced.

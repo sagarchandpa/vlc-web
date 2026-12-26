@@ -7,7 +7,9 @@ The app is served through Vite on port 5173. Its `/vlc` proxy targets VLC at `ht
 - Endpoint: `/requests/status.json` (through the app: `/vlc/requests/status.json`).
 - Observed JSON includes `state`, `time`, `length`, `volume`, `currentplid`, and media information.
 - The app now fetches status once immediately, then repeats at a configurable 1, 2, or 3 second interval (2 seconds by default). The selected interval is stored in local storage. A completion-scheduled timeout prevents overlapping recurring calls.
-- The known fields `state`, `time`, `length`, `volume`, and media information drive the current UI. Seek and volume controls remain read-only until their command endpoints are observed.
+- The known fields `state`, `time`, `length`, `volume`, and media information drive the current UI.
+- Observed volume write: `GET /requests/status.xml?command=volume&val=97` returned `200 OK`. `val` is the raw integer value.
+- Observed seek write: `GET /requests/status.xml?command=seek&val=42%` returned `200 OK`. `val` is a percentage string. The app derives it from slider position divided by media duration and rounds to a whole percent.
 
 ## Playlist display API
 - Endpoint: `/requests/playlist_jstree.xml` (through the app: `/vlc/requests/playlist_jstree.xml`).
