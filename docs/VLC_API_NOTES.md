@@ -1,0 +1,25 @@
+# VLC API notes
+
+## Vite proxy
+The app is served through Vite on port 5173. Its `/vlc` proxy targets VLC at `http://localhost:8080` and removes the `/vlc` prefix. A static server on port 5500 does not provide this proxy.
+
+## Status API
+- Endpoint: `/requests/status.json` (through the app: `/vlc/requests/status.json`).
+- Observed JSON includes `state`, `time`, `length`, `volume`, `currentplid`, and media information.
+- The app's status polling is currently disabled while work focuses on the playlist interaction.
+
+## Playlist display API
+- Endpoint: `/requests/playlist_jstree.xml` (through the app: `/vlc/requests/playlist_jstree.xml`).
+- Method: GET, fetched once at page load.
+- Observed XML structure: `<root>` → root `<item>` → `<item name="Playlist">` containing track `<item>` children; a separate `Media Library` branch is present.
+- Track attributes include IDs such as `plid_78`, `name`, `uri`, `duration`, and optional `current="current"`.
+- The UI displays the `name`, excludes `Media Library`, and does not render or use local file URIs.
+
+## Playlist click-to-play
+- Verified from VLC's actual interface: GET `/requests/status.xml?command=pl_play&id=78` returned HTTP 200 and a status XML document.
+- The response XML includes fields such as `<currentplid>`, `<state>`, `<time>`, and `<information>`.
+- In the app, the `plid_` prefix is removed and the numeric ID is sent as the `id` query parameter. The response's `currentplid` drives the current-row highlight; an unexpected ID mismatch is logged to DevTools Console.
+- Playlist row activation supports click, Enter, and Space. This is the only playback interaction currently wired up.
+
+## Explicitly not implemented
+No playlist polling, database, other transport controls, or additional VLC commands have been added.

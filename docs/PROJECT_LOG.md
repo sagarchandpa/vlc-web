@@ -1,0 +1,22 @@
+# VLC Web project log
+
+## Purpose
+Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Work in small, verified steps and understand the API before implementing behavior.
+
+## Decisions
+- Use plain JavaScript, HTML, CSS, and Vite.
+- Read the live playlist from VLC; no database is needed for the current scope.
+- Keep the playlist display read-only until a specific interaction is agreed and its VLC request is understood.
+- Add interactions one at a time. Other player controls remain disconnected.
+- Keep Watcher in review mode and inspect imported changes before committing.
+
+## Progress
+1. Built the VLC-inspired interface and dark/light theme (dark by default).
+2. Connected read-only status UI during earlier development; status polling was later disabled while focusing on the playlist.
+3. Inspected VLC's `playlist_jstree.xml` response and rendered track names from the `Playlist` branch. The `Media Library` branch and local file URIs are excluded. The current track is highlighted.
+4. Made the layout full-width and viewport-height; the playlist list scrolls internally rather than scrolling the whole page.
+5. Added playlist click-to-play using VLC's `pl_play` request. Rows also support Enter and Space; returned `currentplid` updates the current highlight.
+6. The user confirmed the playlist display and click interaction work, and committed/pushed the interaction change.
+
+## Next
+Verify the click request and current-row highlight in DevTools. Then choose the next single interaction before implementation.
