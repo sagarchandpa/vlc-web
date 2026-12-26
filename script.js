@@ -280,6 +280,23 @@ window.addEventListener("keydown", (event) => {
     event.preventDefault();
     playlistSearch.focus();
     playlistSearch.select();
+    return;
+  }
+
+  // Do not fire playback shortcuts while typing or using browser/system modifiers.
+  const target = event.target;
+  const isTyping = target instanceof HTMLElement && (
+    target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
+  );
+  if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || isTyping) return;
+
+  const key = event.key.toLowerCase();
+  if (key === "p") {
+    event.preventDefault();
+    sendTransportCommand("pl_previous");
+  } else if (key === "n") {
+    event.preventDefault();
+    sendTransportCommand("pl_next");
   }
 });
 

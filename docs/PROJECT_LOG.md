@@ -18,6 +18,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 5. Added playlist click-to-play using VLC's `pl_play` request. Rows also support Enter and Space; returned `currentplid` updates the current highlight. The user confirmed this works and committed/pushed the change.
 6. Added client-side playlist search and `Ctrl+K` / `Cmd+K` focus shortcut. Search filters loaded names only; it does not request VLC again.
 7. Added custom-icon previous, play/pause, and next controls. They issue `pl_previous`, `pl_pause`, and `pl_next` only on activation. Returned status XML updates the current track and play/pause icon. No periodic status polling was added.
+8. Added `P` (previous) and `N` (next) keyboard shortcuts; typing fields and modifier combinations are ignored.
 
 ## Next
 Verify the three transport controls and confirm Network shows no periodic status requests. Then choose the next interaction.
