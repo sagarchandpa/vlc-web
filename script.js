@@ -1,18 +1,3 @@
-const sampleTracks = [
-  "2 States — Mast Magan 8K Video Song — Arijit Singh — Alia Bhatt — Arjun Kapoor — Shankar",
-  "4K Remastered — Bimar Dil — Mika Singh — Neha Kakkar — Pagalpanti",
-  "4K Remastered — If You Hold My Hand — Varun Dhawan — Shraddha Kapoor — ABCD 2",
-  "4K Remastered — Cheez Badi — Kiara Advani — Mustafa — Neha Kakkar",
-  "4K Remastered — Yeh Fitoor Mera — Katrina Kaif — Aditya Roy Kapur",
-  "8K Remastered — Ek Do Teen Full Song — Jacqueline Fernandez — Baaghi 2",
-  "8K Remastered — Arijit Singh Milne Hai Mujhse Aayi — Aashiqui 2",
-  "8K Remastered — Baby Bring It On — Nora Fatehi — Divyenndu — Madgaon Express",
-  "8K Remastered — Ek Toh Kum Zindagani — Nora Fatehi — Marjaavaan",
-  "8K Remastered — Hale Dil — Emraan Hashmi — Jacqueline Fernandez",
-  "8K Remastered — Jumme Ki Raat — Jacqueline Fernandez — Salman Khan",
-  "8K Remastered — Lagdi Lahore Di — Nora Fatehi — Guru Randhawa"
-];
-
 const title = document.querySelector("#track-title");
 const subtitle = document.querySelector("#track-subtitle");
 const elapsed = document.querySelector("#elapsed");
@@ -32,19 +17,6 @@ function formatTime(value) {
 function setSliderFill(input, max) {
   const percentage = max > 0 ? (Number(input.value) / max) * 100 : 0;
   input.style.setProperty("--fill", `${percentage}%`);
-}
-
-function renderSamplePlaylist() {
-  const fragment = document.createDocumentFragment();
-  for (const trackName of sampleTracks) {
-    const item = document.createElement("li");
-    item.className = "track-item";
-    item.textContent = trackName;
-    item.title = "Sample row — live VLC playlist integration is a later step";
-    fragment.append(item);
-  }
-  list.replaceChildren(fragment);
-  playlistStatus.textContent = "sample playlist";
 }
 
 function showConnectionError(message) {
@@ -84,10 +56,38 @@ function applyStatus(data) {
   connectionStatus.dataset.state = "connected";
 }
 
-let requestInFlight = false;
+function flattenPlaylist(node, entries = []) {
+  if (!node || typeof node !== "object") return entries;
+  if (node.type === "leaf") {
+    entries.push(node);
+    return entries;
+  }
+  if (Array.isArray(node.children)) {
+    for (const child of node.children) flattenPlaylist(child, entries);
+  }
+  return entries;
+}
+
+function renderPlaylist(entries) {
+  const fragment = document.createDocumentFragment();
+  for (const track of entries) {
+    const item = document.createElement("li");
+    item.className = `track-item${track.current ? " selected" : ""}`;
+    item.textContent = track.name || "Untitled media";
+    item.title = track.name || "Untitled media";
+    if (track.current) {
+      item.setAttribute("aria-current", "true");
+    }
+    fragment.append(item);
+  }
+  list.replaceChildren(fragment);
+  playlistStatus.textContent = `${entries.length} item${entries.length === 1 ? "" : "s"} · live VLC playlist`;
+}
+
+let statusRequestInFlight = false;
 async function refreshVlcStatus() {
-  if (requestInFlight) return;
-  requestInFlight = true;
+  if (statusRequestInFlight) return;
+  statusRequestInFlight = true;
   try {
     const response = await fetch("/vlc/requests/status.json", { cache: "no-store" });
     if (!response.ok) {
@@ -100,10 +100,42 @@ async function refreshVlcStatus() {
   } catch (error) {
     showConnectionError(error.message || "Could not reach VLC API");
   } finally {
-    requestInFlight = false;
+    statusRequestInFlight = false;
+  }
+}
+
+let playlistRequestInFlight = false;
+async function refreshVlcPlaylist() {
+  if (playlistRequestInFlight) return;
+  playlistRequestInFlight = true;
+  try {
+    const response = await fetch("/vlc/requests/playlist.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`VLC playlist API returned HTTP ${response.status}`);
+    }
+    const playlist = await response.json();
+    renderPlaylist(flattenPlaylist(playlist));
+  } catch (error) {
+    playlistStatus.textContent = error.message || "Could not load VLC playlist";
+  } finally {
+    playlistRequestInFlight = false;
+  }
+}
+
+async function logVlcPlaylistJson() {
+  try {
+    const response = await fetch("/vlc/requests/playlist.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`VLC playlist API returned HTTP ${response.status}`);
+    }
+    console.log(await response.json());
+  } catch (error) {
+    console.error("Could not fetch VLC playlist JSON:", error);
   }
 }
 
 renderSamplePlaylist();
 refreshVlcStatus();
+logVlcPlaylistJson();
 window.setInterval(refreshVlcStatus, 2000);
+window.setInterval(refreshVlcPlaylist, 5000);
