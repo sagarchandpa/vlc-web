@@ -388,6 +388,18 @@ themeToggle.addEventListener("click", () => {
 });
 
 playlistSearch.addEventListener("input", filterPlaylistRows);
+const arrowCommitTimers = new WeakMap();
+function adjustSliderFromArrow(slider, delta) {
+  const min = Number(slider.min) || 0;
+  const max = Number(slider.max) || 0;
+  slider.value = String(Math.max(min, Math.min(max, Number(slider.value) + delta)));
+  slider.dispatchEvent(new Event("input", { bubbles: true }));
+  window.clearTimeout(arrowCommitTimers.get(slider));
+  arrowCommitTimers.set(slider, window.setTimeout(() => {
+    slider.dispatchEvent(new Event("change", { bubbles: true }));
+  }, 180));
+}
+
 window.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
@@ -396,13 +408,28 @@ window.addEventListener("keydown", (event) => {
     return;
   }
 
-  // Do not fire playback shortcuts while typing or using browser/system modifiers.
   const target = event.target;
+  const arrowKey = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key);
+  const isRangeSlider = target instanceof HTMLElement && (target === seek || target === volume);
   const isTyping = target instanceof HTMLElement && (
-    target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
+    target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) && !isRangeSlider
   );
-  if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || isTyping) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || isTyping) return;
 
+  if (arrowKey) {
+    event.preventDefault();
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      // Five percent of VLC's 0–256 raw volume range per key step.
+      const volumeStep = Math.max(1, Math.round((Number(volume.max) - Number(volume.min)) * 0.05));
+      adjustSliderFromArrow(volume, event.key === "ArrowUp" ? volumeStep : -volumeStep);
+    } else {
+      // Seek in five-second steps; clamp at the current media boundaries.
+      adjustSliderFromArrow(seek, event.key === "ArrowRight" ? 5 : -5);
+    }
+    return;
+  }
+
+  if (event.repeat) return;
   const key = event.key.toLowerCase();
   if (key === "p") {
     event.preventDefault();
