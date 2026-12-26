@@ -120,3 +120,39 @@ html[data-theme="light"] .track-item.selected, html[data-theme="light"] .track-i
 html[data-theme="light"] .playlist-status { color: #777; }
 html[data-theme="light"] .page-footer { color: #111; }
 html[data-theme="light"] .page-footer span { color: #888; }
+
+/* Let the player and playlist use the available viewport height. */
+:root { background: #111419; }
+html[data-theme="light"] { background: #fff; }
+.page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.theme-row { flex: 0 0 auto; }
+.player-layout {
+  flex: 1 1 auto;
+  min-height: 360px;
+  grid-template-rows: 160px minmax(200px, 1fr);
+}
+.playlist-panel {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+}
+.track-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+.page-footer {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+@media (max-width: 720px) {
+  .player-layout {
+    grid-template-rows: auto minmax(180px, 1fr);
+  }
+}
