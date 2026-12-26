@@ -6,7 +6,8 @@
 - Clicking a row, or activating it with Enter/Space, sends VLC's `pl_play` command for that playlist item.
 - Playlist search filters the loaded rows locally; `Ctrl+K`/`Cmd+K` focuses search.
 - Previous, play/pause, and next controls send `pl_previous`, `pl_pause`, and `pl_next` only when activated. Returned status XML updates current-row highlight and play/pause icon.
-- Keyboard shortcuts: `P` = previous and `N` = next. They are ignored while typing in form/editable fields or when browser/system modifiers are held.
+- Keyboard shortcuts: `P` = previous, `N` = next, and `F` = fullscreen toggle. They are ignored while typing in form/editable fields or when browser/system modifiers are held.
+- Fullscreen uses VLC's verified `fullscreen` status.xml command; the icon switches between enter/exit fullscreen based on response state, with a local toggle fallback if the response omits that field.
 - Status polling remains off. No recurring status requests or database are used.
 
 ## Verify

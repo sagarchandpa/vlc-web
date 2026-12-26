@@ -12,6 +12,7 @@ const playlistSearch = document.querySelector("#playlist-search");
 const previousButton = document.querySelector("#previous");
 const playPauseButton = document.querySelector("#play-pause");
 const nextButton = document.querySelector("#next");
+const fullscreenButton = document.querySelector("#fullscreen");
 
 function formatTime(value) {
   const seconds = Math.max(0, Math.floor(Number(value) || 0));
@@ -116,6 +117,17 @@ function updatePlayPauseControl(state) {
   playPauseButton.dataset.state = state || "unknown";
 }
 
+function updateFullscreenControl(isFullscreen) {
+  fullscreenButton.querySelector("use").setAttribute(
+    "href",
+    isFullscreen ? "#exit-fullscreen" : "#fullscreen"
+  );
+  const label = isFullscreen ? "Exit fullscreen" : "Enter fullscreen";
+  fullscreenButton.setAttribute("aria-label", label);
+  fullscreenButton.title = label;
+  fullscreenButton.dataset.state = String(isFullscreen);
+}
+
 function applyTransportResponse(xml) {
   const currentId = xml.querySelector("currentplid")?.textContent?.trim();
   if (currentId) {
@@ -153,6 +165,15 @@ async function sendTransportCommand(command) {
       throw new Error("VLC returned invalid status XML after the transport command");
     }
     applyTransportResponse(xml);
+    if (command === "fullscreen") {
+      const reported = xml.querySelector("fullscreen")?.textContent?.trim().toLowerCase();
+      const isFullscreen = reported === "true" || reported === "1"
+        ? true
+        : reported === "false" || reported === "0"
+          ? false
+          : fullscreenButton.dataset.state !== "true";
+      updateFullscreenControl(isFullscreen);
+    }
   } catch (error) {
     console.error(`Could not send VLC ${command} command:`, error);
   } finally {
@@ -297,9 +318,13 @@ window.addEventListener("keydown", (event) => {
   } else if (key === "n") {
     event.preventDefault();
     sendTransportCommand("pl_next");
+  } else if (key === "f") {
+    event.preventDefault();
+    sendTransportCommand("fullscreen");
   }
 });
 
 previousButton.addEventListener("click", () => sendTransportCommand("pl_previous"));
 playPauseButton.addEventListener("click", () => sendTransportCommand("pl_pause"));
 nextButton.addEventListener("click", () => sendTransportCommand("pl_next"));
+fullscreenButton.addEventListener("click", () => sendTransportCommand("fullscreen"));

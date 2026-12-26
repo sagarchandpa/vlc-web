@@ -19,6 +19,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 6. Added client-side playlist search and `Ctrl+K` / `Cmd+K` focus shortcut. Search filters loaded names only; it does not request VLC again.
 7. Added custom-icon previous, play/pause, and next controls. They issue `pl_previous`, `pl_pause`, and `pl_next` only on activation. Returned status XML updates the current track and play/pause icon. No periodic status polling was added.
 8. Added `P` (previous) and `N` (next) keyboard shortcuts; typing fields and modifier combinations are ignored.
+9. Added custom SVG fullscreen/exit-fullscreen control using VLC's verified `fullscreen` command and the `F` shortcut.
 
 ## Next
 Verify the three transport controls and confirm Network shows no periodic status requests. Then choose the next interaction.

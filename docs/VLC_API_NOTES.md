@@ -32,5 +32,9 @@ Observed in VLC's interface using GET requests to `status.xml`:
 
 The app sends these only after the corresponding user control is activated. It parses each command response to update the current track highlight; the `pl_pause` response also updates the play/pause icon. No periodic status polling is used.
 
+Fullscreen toggle, verified by the user:
+- `GET /requests/status.xml?command=fullscreen` returned HTTP 200.
+- The app calls this only from the fullscreen button or `F` shortcut. When returned XML has a `<fullscreen>` value, it informs the icon; otherwise the interface flips its local icon state after success.
+
 ## Explicitly not implemented
 No playlist polling, database, or other transport/control commands have been added.
