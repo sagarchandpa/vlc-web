@@ -285,3 +285,41 @@ html[data-theme="light"] .round-control:hover:not(:disabled) {
   overflow: hidden;
   pointer-events: none;
 }
+
+/* Live status polling preference, positioned alongside the connection indicator. */
+.status-tools {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 48%;
+}
+.connection-status {
+  position: static;
+  max-width: 145px;
+}
+.poll-rate-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #aeb6c2;
+  font-size: 10px;
+  white-space: nowrap;
+}
+#poll-rate {
+  padding: 2px 3px;
+  border: 1px solid #4a515c;
+  border-radius: 4px;
+  background: #252a32;
+  color: #e7eaf0;
+  font-size: 10px;
+}
+html[data-theme="light"] .poll-rate-label { color: #555; }
+html[data-theme="light"] #poll-rate { border-color: #ccc; background: #fff; color: #252525; }
+@media (max-width: 470px) {
+  .status-tools { max-width: 58%; right: 5px; gap: 4px; }
+  .connection-status { max-width: 92px; }
+}

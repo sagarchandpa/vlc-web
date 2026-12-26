@@ -13,6 +13,7 @@ const previousButton = document.querySelector("#previous");
 const playPauseButton = document.querySelector("#play-pause");
 const nextButton = document.querySelector("#next");
 const fullscreenButton = document.querySelector("#fullscreen-toggle");
+const pollRateSelect = document.querySelector("#poll-rate");
 
 function formatTime(value) {
   const seconds = Math.max(0, Math.floor(Number(value) || 0));
@@ -80,6 +81,31 @@ async function refreshVlcStatus() {
     statusRequestInFlight = false;
   }
 }
+
+const savedPollRate = window.localStorage.getItem("vlc-web-poll-rate");
+const allowedPollRates = new Set(["1", "2", "3"]);
+let pollRateSeconds = allowedPollRates.has(savedPollRate) ? Number(savedPollRate) : 2;
+pollRateSelect.value = String(pollRateSeconds);
+let pollTimer;
+function scheduleStatusRefresh() {
+  window.clearTimeout(pollTimer);
+  pollTimer = window.setTimeout(async () => {
+    await refreshVlcStatus();
+    scheduleStatusRefresh();
+  }, pollRateSeconds * 1000);
+}
+function startStatusRefresh() {
+  window.clearTimeout(pollTimer);
+  refreshVlcStatus().finally(scheduleStatusRefresh);
+}
+pollRateSelect.addEventListener("change", () => {
+  const selected = pollRateSelect.value;
+  if (!allowedPollRates.has(selected)) return;
+  pollRateSeconds = Number(selected);
+  window.localStorage.setItem("vlc-web-poll-rate", selected);
+  scheduleStatusRefresh();
+});
+startStatusRefresh();
 
 function filterPlaylistRows() {
   const query = playlistSearch.value.trim().toLocaleLowerCase();

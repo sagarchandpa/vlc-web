@@ -6,7 +6,8 @@ The app is served through Vite on port 5173. Its `/vlc` proxy targets VLC at `ht
 ## Status API
 - Endpoint: `/requests/status.json` (through the app: `/vlc/requests/status.json`).
 - Observed JSON includes `state`, `time`, `length`, `volume`, `currentplid`, and media information.
-- The app's status polling is currently disabled while work focuses on the playlist interaction.
+- The app now fetches status once immediately, then repeats at a configurable 1, 2, or 3 second interval (2 seconds by default). The selected interval is stored in local storage. A completion-scheduled timeout prevents overlapping recurring calls.
+- The known fields `state`, `time`, `length`, `volume`, and media information drive the current UI. Seek and volume controls remain read-only until their command endpoints are observed.
 
 ## Playlist display API
 - Endpoint: `/requests/playlist_jstree.xml` (through the app: `/vlc/requests/playlist_jstree.xml`).
@@ -30,7 +31,7 @@ Observed in VLC's interface using GET requests to `status.xml`:
 - `?command=pl_previous`
 - `?command=pl_next`
 
-The app sends these only after the corresponding user control is activated. It parses each command response to update the current track highlight; the `pl_pause` response also updates the play/pause icon. No periodic status polling is used.
+The app sends these only after the corresponding user control is activated. It parses each command response to update the current track highlight; the `pl_pause` response also updates the play/pause icon. Separately, status.json refreshes on the user-configured 1/2/3 second cadence.
 
 Fullscreen toggle, verified by the user:
 - `GET /requests/status.xml?command=fullscreen` returned HTTP 200.
