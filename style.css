@@ -156,3 +156,37 @@ html[data-theme="light"] { background: #fff; }
     grid-template-rows: auto minmax(180px, 1fr);
   }
 }
+
+/* Constrain the app to the viewport so only the track list scrolls. */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+.page-shell {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.player-layout {
+  min-height: 0;
+  grid-template-rows: 160px minmax(0, 1fr);
+}
+.playlist-panel {
+  min-height: 0;
+  overflow: hidden;
+}
+.track-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 720px) {
+  .player-layout {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
+.track-item { cursor: pointer; }
+.track-item:focus-visible { outline: 2px solid #f6b94d; outline-offset: 1px; }
+.track-item[aria-busy="true"] { opacity: .65; }

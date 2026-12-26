@@ -82,6 +82,44 @@ function getXmlItemName(item) {
   return item.querySelector(":scope > content > name")?.textContent?.trim() || "Untitled item";
 }
 
+async function playVlcTrack(trackId, row) {
+  if (!/^\d+$/.test(trackId) || row.getAttribute("aria-busy") === "true") return;
+  row.setAttribute("aria-busy", "true");
+  try {
+    const params = new URLSearchParams({ command: "pl_play", id: trackId });
+    const response = await fetch(`/vlc/requests/status.xml?${params}`, { method: "GET", cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`VLC play command returned HTTP ${response.status}`);
+    }
+
+    const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+    if (xml.querySelector("parsererror")) {
+      throw new Error("VLC returned invalid status XML after the play command");
+    }
+
+    const currentId = xml.querySelector("currentplid")?.textContent?.trim();
+    if (currentId) {
+      const currentRow = Array.from(list.querySelectorAll(".track-item"))
+        .find((item) => item.dataset.vlcId === currentId);
+      for (const item of list.querySelectorAll(".track-item")) {
+        item.classList.remove("current");
+        item.removeAttribute("aria-current");
+      }
+      if (currentRow) {
+        currentRow.classList.add("current");
+        currentRow.setAttribute("aria-current", "true");
+      }
+      if (currentId !== trackId) {
+        console.warn(`VLC returned currentplid=${currentId} after pl_play id=${trackId}`);
+      }
+    }
+  } catch (error) {
+    console.error("Could not play VLC playlist item:", error);
+  } finally {
+    row.removeAttribute("aria-busy");
+  }
+}
+
 async function loadVlcPlaylist() {
   playlistStatus.textContent = "Loading playlist…";
   try {
@@ -111,7 +149,20 @@ async function loadVlcPlaylist() {
       const row = document.createElement("li");
       row.className = "track-item";
       row.textContent = name;
-      row.title = name;
+      row.title = `Play ${name}`;
+      row.setAttribute("role", "button");
+      row.tabIndex = 0;
+      const rawId = track.getAttribute("id") || "";
+      const numericId = rawId.replace(/^plid_/, "");
+      row.dataset.vlcId = numericId;
+      row.setAttribute("aria-label", `Play ${name}`);
+      row.addEventListener("click", () => playVlcTrack(numericId, row));
+      row.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          playVlcTrack(numericId, row);
+        }
+      });
       if (track.getAttribute("current") === "current") {
         row.classList.add("current");
         row.setAttribute("aria-current", "true");
