@@ -321,6 +321,9 @@ window.addEventListener("keydown", (event) => {
   } else if (key === "f") {
     event.preventDefault();
     sendTransportCommand("fullscreen");
+  } else if (key === " ") {
+    event.preventDefault();
+    sendTransportCommand("pl_pause");
   }
 });
 

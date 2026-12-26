@@ -20,6 +20,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 7. Added custom-icon previous, play/pause, and next controls. They issue `pl_previous`, `pl_pause`, and `pl_next` only on activation. Returned status XML updates the current track and play/pause icon. No periodic status polling was added.
 8. Added `P` (previous) and `N` (next) keyboard shortcuts; typing fields and modifier combinations are ignored.
 9. Added custom SVG fullscreen/exit-fullscreen control using VLC's verified `fullscreen` command and the `F` shortcut.
+10. Added Space as a play/pause shortcut using the existing `pl_pause` command; typing fields and modifier combinations remain excluded.
 
 ## Next
 Verify the three transport controls and confirm Network shows no periodic status requests. Then choose the next interaction.
