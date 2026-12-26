@@ -245,3 +245,35 @@ html[data-theme="light"] .search-shortcut { border-color: #ccc; color: #666; }
   color: currentColor;
 }
 .round-control[aria-busy="true"] { opacity: .55; }
+
+/* Flat transport controls: keep the custom SVGs clear without round pills. */
+.round-control {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #e2e7ee;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+.round-control:hover:not(:disabled) {
+  border-color: #49515e;
+  background: #2b313a;
+  filter: none;
+}
+.round-control:focus-visible {
+  outline: 2px solid #f6b94d;
+  outline-offset: 2px;
+}
+.round-control:active { transform: translateY(1px); }
+.round-control:disabled { opacity: .4; }
+.transport-icon { width: 21px; height: 21px; }
+html[data-theme="light"] .round-control { color: #3a414b; background: transparent; box-shadow: none; }
+html[data-theme="light"] .round-control:hover:not(:disabled) {
+  border-color: #d3d8df;
+  background: #e8ebef;
+}
