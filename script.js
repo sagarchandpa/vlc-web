@@ -76,19 +76,59 @@ async function refreshVlcStatus() {
   }
 }
 
-async function logVlcPlaylistJson() {
+function getXmlItemName(item) {
+  const attributeName = item.getAttribute("name");
+  if (attributeName) return attributeName;
+  return item.querySelector(":scope > content > name")?.textContent?.trim() || "Untitled item";
+}
+
+async function loadVlcPlaylist() {
+  playlistStatus.textContent = "Loading playlist…";
   try {
-    const response = await fetch("/vlc/requests/playlist.json", { cache: "no-store" });
+    const response = await fetch("/vlc/requests/playlist_jstree.xml", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`VLC playlist API returned HTTP ${response.status}`);
     }
-    console.log(await response.json());
+
+    const xmlText = await response.text();
+    const xml = new DOMParser().parseFromString(xmlText, "application/xml");
+    if (xml.querySelector("parsererror")) {
+      throw new Error("VLC returned invalid playlist XML");
+    }
+
+    const playlistNode = xml.querySelector('root > item > item[name="Playlist"]');
+    if (!playlistNode) {
+      throw new Error('Could not find the "Playlist" node in VLC playlist XML');
+    }
+
+    const tracks = Array.from(playlistNode.children).filter((node) =>
+      node.localName === "item" && node.hasAttribute("uri")
+    );
+    const fragment = document.createDocumentFragment();
+
+    for (const track of tracks) {
+      const name = getXmlItemName(track);
+      const row = document.createElement("li");
+      row.className = "track-item";
+      row.textContent = name;
+      row.title = name;
+      if (track.getAttribute("current") === "current") {
+        row.classList.add("current");
+        row.setAttribute("aria-current", "true");
+      }
+      fragment.append(row);
+    }
+
+    list.replaceChildren(fragment);
+    playlistStatus.textContent = `${tracks.length} ${tracks.length === 1 ? "item" : "items"}`;
   } catch (error) {
-    console.error("Could not fetch VLC playlist JSON:", error);
+    list.replaceChildren();
+    playlistStatus.textContent = "Playlist unavailable";
+    console.error("Could not load VLC playlist XML:", error);
   }
 }
 
-logVlcPlaylistJson();
+loadVlcPlaylist();
 
 const themeToggle = document.querySelector("#theme-toggle");
 const themeLabel = document.querySelector("#theme-label");

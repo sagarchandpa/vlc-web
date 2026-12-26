@@ -47,9 +47,9 @@ button, input { font: inherit; }
 .playlist-heading { display: flex; align-items: center; height: 20px; padding-left: 18px; color: #2583a5; font-size: 17px; }
 .playlist-heading strong { margin-left: 5px; }
 .track-list { list-style: none; padding: 0 0 0 39px; margin: 0; height: 250px; overflow: auto; scrollbar-color: #999 #eee; }
-.track-item { height: 20px; padding: 0 3px; color: #2585a8; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: clip; cursor: pointer; }
+.track-item { height: 20px; padding: 0 3px; color: #2585a8; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
 .track-item::before { content: "▣"; display: inline-block; margin-right: 6px; color: #d69a31; font-size: 13px; }
-.track-item:hover { background: #e5e5e5; }.track-item.selected { background: #d9eaf1; color: #126d8e; outline: 1px solid #bed7e0; }
+.track-item:hover { background: #e5e5e5; }.track-item.selected, .track-item.current { background: #d9eaf1; color: #126d8e; outline: 1px solid #bed7e0; }
 .playlist-status { position: absolute; right: 8px; bottom: 2px; color: #777; font-size: 11px; }
 .page-footer { padding: 28px 0 20px; text-align: center; font-family: Georgia, serif; font-size: 12px; color: #111; }.page-footer span { color: #888; padding: 0 4px; }
 @media (max-width: 720px) {
@@ -87,7 +87,7 @@ body { background: #111419; color: #e7eaf0; }
 .playlist-heading, .track-item { color: #69bdd9; }
 .track-list { scrollbar-color: #555e6b #242931; }
 .track-item:hover { background: #282f38; }
-.track-item.selected { background: #263f49; color: #a6e1f2; outline-color: #385b68; }
+.track-item.selected, .track-item.current { background: #263f49; color: #a6e1f2; outline-color: #385b68; }
 .playlist-status { color: #a0a7b2; }
 .page-footer { color: #b9c0ca; }
 .page-footer span { color: #7c8490; }
@@ -116,7 +116,7 @@ html[data-theme="light"] .tree-root, html[data-theme="light"] .disclosure { colo
 html[data-theme="light"] .playlist-heading, html[data-theme="light"] .track-item { color: #2585a8; }
 html[data-theme="light"] .track-list { scrollbar-color: #999 #eee; }
 html[data-theme="light"] .track-item:hover { background: #e5e5e5; }
-html[data-theme="light"] .track-item.selected { background: #d9eaf1; color: #126d8e; outline-color: #bed7e0; }
+html[data-theme="light"] .track-item.selected, html[data-theme="light"] .track-item.current { background: #d9eaf1; color: #126d8e; outline-color: #bed7e0; }
 html[data-theme="light"] .playlist-status { color: #777; }
 html[data-theme="light"] .page-footer { color: #111; }
 html[data-theme="light"] .page-footer span { color: #888; }
