@@ -88,8 +88,6 @@ async function logVlcPlaylistJson() {
   }
 }
 
-renderSamplePlaylist();
 refreshVlcStatus();
 logVlcPlaylistJson();
 window.setInterval(refreshVlcStatus, 2000);
-window.setInterval(refreshVlcPlaylist, 5000);
