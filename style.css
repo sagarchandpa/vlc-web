@@ -237,3 +237,11 @@ html[data-theme="light"] .search-shortcut { border-color: #ccc; color: #666; }
   .playlist-search-label { font-size: 11px; }
   .playlist-search { width: 42%; min-width: 90px; }
 }
+
+.transport-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: currentColor;
+}
+.round-control[aria-busy="true"] { opacity: .55; }

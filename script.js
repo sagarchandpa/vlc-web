@@ -9,6 +9,9 @@ const connectionStatus = document.querySelector("#connection-status");
 const list = document.querySelector("#track-list");
 const playlistStatus = document.querySelector("#playlist-status");
 const playlistSearch = document.querySelector("#playlist-search");
+const previousButton = document.querySelector("#previous");
+const playPauseButton = document.querySelector("#play-pause");
+const nextButton = document.querySelector("#next");
 
 function formatTime(value) {
   const seconds = Math.max(0, Math.floor(Number(value) || 0));
@@ -103,6 +106,63 @@ function getXmlItemName(item) {
   return item.querySelector(":scope > content > name")?.textContent?.trim() || "Untitled item";
 }
 
+function updatePlayPauseControl(state) {
+  const isPlaying = state === "playing";
+  const icon = playPauseButton.querySelector("use");
+  icon.setAttribute("href", isPlaying ? "#button-pause" : "#button-play");
+  const label = isPlaying ? "Pause playback" : "Play playback";
+  playPauseButton.setAttribute("aria-label", label);
+  playPauseButton.title = label;
+  playPauseButton.dataset.state = state || "unknown";
+}
+
+function applyTransportResponse(xml) {
+  const currentId = xml.querySelector("currentplid")?.textContent?.trim();
+  if (currentId) {
+    const currentRow = Array.from(list.querySelectorAll(".track-item"))
+      .find((item) => item.dataset.vlcId === currentId);
+    for (const item of list.querySelectorAll(".track-item")) {
+      item.classList.remove("current");
+      item.removeAttribute("aria-current");
+    }
+    if (currentRow) {
+      currentRow.classList.add("current");
+      currentRow.setAttribute("aria-current", "true");
+    }
+  }
+  const state = xml.querySelector("state")?.textContent?.trim();
+  if (state) updatePlayPauseControl(state);
+  return currentId;
+}
+
+let transportRequestInFlight = false;
+async function sendTransportCommand(command) {
+  if (transportRequestInFlight) return;
+  transportRequestInFlight = true;
+  for (const button of [previousButton, playPauseButton, nextButton]) {
+    button.setAttribute("aria-busy", "true");
+  }
+  try {
+    const params = new URLSearchParams({ command });
+    const response = await fetch(`/vlc/requests/status.xml?${params}`, { method: "GET", cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`VLC ${command} command returned HTTP ${response.status}`);
+    }
+    const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+    if (xml.querySelector("parsererror")) {
+      throw new Error("VLC returned invalid status XML after the transport command");
+    }
+    applyTransportResponse(xml);
+  } catch (error) {
+    console.error(`Could not send VLC ${command} command:`, error);
+  } finally {
+    transportRequestInFlight = false;
+    for (const button of [previousButton, playPauseButton, nextButton]) {
+      button.removeAttribute("aria-busy");
+    }
+  }
+}
+
 async function playVlcTrack(trackId, row) {
   if (!/^\d+$/.test(trackId) || row.getAttribute("aria-busy") === "true") return;
   row.setAttribute("aria-busy", "true");
@@ -118,21 +178,9 @@ async function playVlcTrack(trackId, row) {
       throw new Error("VLC returned invalid status XML after the play command");
     }
 
-    const currentId = xml.querySelector("currentplid")?.textContent?.trim();
-    if (currentId) {
-      const currentRow = Array.from(list.querySelectorAll(".track-item"))
-        .find((item) => item.dataset.vlcId === currentId);
-      for (const item of list.querySelectorAll(".track-item")) {
-        item.classList.remove("current");
-        item.removeAttribute("aria-current");
-      }
-      if (currentRow) {
-        currentRow.classList.add("current");
-        currentRow.setAttribute("aria-current", "true");
-      }
-      if (currentId !== trackId) {
-        console.warn(`VLC returned currentplid=${currentId} after pl_play id=${trackId}`);
-      }
+    const currentId = applyTransportResponse(xml);
+    if (currentId && currentId !== trackId) {
+      console.warn(`VLC returned currentplid=${currentId} after pl_play id=${trackId}`);
     }
   } catch (error) {
     console.error("Could not play VLC playlist item:", error);
@@ -234,3 +282,7 @@ window.addEventListener("keydown", (event) => {
     playlistSearch.select();
   }
 });
+
+previousButton.addEventListener("click", () => sendTransportCommand("pl_previous"));
+playPauseButton.addEventListener("click", () => sendTransportCommand("pl_pause"));
+nextButton.addEventListener("click", () => sendTransportCommand("pl_next"));

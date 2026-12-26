@@ -24,5 +24,13 @@ The app is served through Vite on port 5173. Its `/vlc` proxy targets VLC at `ht
 ## Local playlist search
 Search matches track names in the already-loaded list, case-insensitively. Filtering is entirely client-side and makes no additional VLC API calls. `Ctrl+K` (and `Cmd+K` on Mac) focuses/selects the search input.
 
+## Transport controls
+Observed in VLC's interface using GET requests to `status.xml`:
+- `?command=pl_pause` returned HTTP 200; its response is the status XML document with fields including `state` and `currentplid`.
+- `?command=pl_previous`
+- `?command=pl_next`
+
+The app sends these only after the corresponding user control is activated. It parses each command response to update the current track highlight; the `pl_pause` response also updates the play/pause icon. No periodic status polling is used.
+
 ## Explicitly not implemented
-No playlist polling, database, other transport controls, or additional VLC commands have been added.
+No playlist polling, database, or other transport/control commands have been added.

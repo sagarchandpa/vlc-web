@@ -4,16 +4,16 @@
 - The app fetches VLC's `playlist_jstree.xml` once on page load and renders track names from the `Playlist` branch.
 - The list is scrollable inside the viewport; the rest of the page does not scroll.
 - Clicking a row, or activating it with Enter/Space, sends VLC's `pl_play` command for that playlist item.
-- The response's `currentplid` updates the current-track highlight. A mismatch is logged to DevTools Console.
-- Playlist search filters the already-loaded rows locally; it does not make another VLC request. `Ctrl+K` focuses the search field.
-- Other playback controls remain disconnected. There is no recurring playlist polling or database.
+- Playlist search filters the loaded rows locally; `Ctrl+K`/`Cmd+K` focuses search.
+- Previous, play/pause, and next controls send `pl_previous`, `pl_pause`, and `pl_next` only when activated. Returned status XML updates current-row highlight and play/pause icon.
+- Status polling remains off. No recurring status requests or database are used.
 
 ## Verify
 1. Open the app through Vite on port 5173 and hard-reload.
-2. Type part of a track name and confirm the list filters and the count updates; clear the query to restore all rows.
-3. Press `Ctrl+K` and confirm focus moves to the search field.
-4. Click a track and verify VLC plays it and the highlight follows `currentplid`.
-5. Confirm Enter/Space activation still works, other controls remain inactive, and only the playlist scrolls.
+2. Verify search filtering and Ctrl+K/Cmd+K focus.
+3. Test previous, play/pause, next, and playlist-row play; confirm the highlighted current row follows `currentplid`.
+4. In Network, confirm transport requests happen only after a button or row activation; no periodic `status.json` requests should occur.
+5. Confirm other controls remain inactive and only the playlist scrolls.
 
 ## Next
-After verification, choose one additional interaction at a time. Before adding another VLC command, inspect its actual request and response in VLC's interface.
+Choose the next interaction only after this transport group is verified. Before adding another VLC command, inspect its actual request and response in VLC's interface.

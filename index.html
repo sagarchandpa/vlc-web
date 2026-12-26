@@ -8,6 +8,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol viewBox="0 0 14 14" id="button-play"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M1.436 12.33a1.14 1.14 0 0 0 .63 1a1.24 1.24 0 0 0 1.22 0l8.65-5.35a1.11 1.11 0 0 0 0-2L3.286.67a1.24 1.24 0 0 0-1.22 0a1.14 1.14 0 0 0-.63 1z"></path></symbol>
+    <symbol viewBox="0 0 14 14" id="button-pause"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M4 .5H1.5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1H4a1 1 0 0 0 1-1v-11a1 1 0 0 0-1-1m8.5 0H10a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2.5a1 1 0 0 0 1-1v-11a1 1 0 0 0-1-1"></path></symbol>
+    <symbol viewBox="0 0 14 14" id="button-previous"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M.5.5v13m12.98-1.84a1 1 0 0 1-.52.88a1 1 0 0 1-1 0l-7.19-4.7a1 1 0 0 1 0-1.68l7.21-4.66a1 1 0 0 1 1 0a1 1 0 0 1 .52.88z"></path></symbol>
+    <symbol viewBox="0 0 14 14" id="button-next"><path fill="currentColor" fill-rule="evenodd" d="M1.625 1.993c0-.29.34-.478.596-.296l7.035 5.007a.36.36 0 0 1 0 .592l-7.035 5.007a.376.376 0 0 1-.596-.296zM2.945.679C1.88-.081.376.668.376 1.993v10.014c0 1.325 1.504 2.074 2.57 1.314l7.036-5.007a1.61 1.61 0 0 0 0-2.628zm10.93.571a.875.875 0 0 0-1.75 0v11.5a.875.875 0 0 0 1.75 0z" clip-rule="evenodd"></path></symbol>
+  </svg>
   <main class="page-shell">
     <div class="theme-row">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
@@ -40,9 +46,9 @@
 
         <div class="control-row">
           <div class="transport-controls" aria-label="Playback controls">
-            <button class="round-control" id="previous" type="button" aria-label="Previous track (not connected yet)" title="Previous (not connected yet)" disabled>|◀</button>
-            <button class="round-control" id="play-pause" type="button" aria-label="Play or pause (not connected yet)" title="Play or pause (not connected yet)" disabled>Ⅱ</button>
-            <button class="round-control" id="next" type="button" aria-label="Next track (not connected yet)" title="Next (not connected yet)" disabled>▶|</button>
+            <button class="round-control" id="previous" type="button" aria-label="Previous track" title="Previous track"><svg class="transport-icon" aria-hidden="true"><use href="#button-previous"></use></svg></button>
+            <button class="round-control" id="play-pause" type="button" aria-label="Toggle play or pause" title="Toggle play or pause"><svg class="transport-icon" aria-hidden="true"><use href="#button-play"></use></svg></button>
+            <button class="round-control" id="next" type="button" aria-label="Next track" title="Next track"><svg class="transport-icon" aria-hidden="true"><use href="#button-next"></use></svg></button>
             <button class="round-control" id="eject" type="button" aria-label="Open media (not connected yet)" title="Open media (not connected yet)" disabled>⏏</button>
             <button class="round-control" id="stop" type="button" aria-label="Stop (not connected yet)" title="Stop (not connected yet)" disabled>■</button>
             <button class="round-control shuffle" id="shuffle" type="button" aria-label="Shuffle (not connected yet)" title="Shuffle (not connected yet)" disabled>◆</button>
@@ -82,7 +88,7 @@
       </section>
     </div>
 
-    <footer class="page-footer">VLC-inspired Web Interface <span>·</span> playlist rows play tracks; other playback controls are not connected yet</footer>
+    <footer class="page-footer">VLC-inspired Web Interface <span>·</span> playlist and transport controls are connected; other controls are not connected yet</footer>
   </main>
   <script src="script.js"></script>
 </body>
