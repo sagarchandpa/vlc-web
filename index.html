@@ -3,12 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eeeeee">
+  <meta name="theme-color" content="#15181d">
   <title>VLC Web Interface</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="page-shell">
+    <div class="theme-row">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☀</span><span id="theme-label">Light mode</span>
+      </button>
+    </div>
     <div class="player-layout">
       <aside class="side-tools" aria-label="Player tools">
         <button class="tool-button active" type="button" title="Playlist" aria-label="Playlist">▤</button>

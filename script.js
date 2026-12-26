@@ -89,3 +89,27 @@ async function logVlcPlaylistJson() {
 }
 
 logVlcPlaylistJson();
+
+const themeToggle = document.querySelector("#theme-toggle");
+const themeLabel = document.querySelector("#theme-label");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const savedTheme = window.localStorage.getItem("vlc-web-theme");
+let currentTheme = savedTheme === "light" ? "light" : "dark";
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(!isDark));
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+  themeLabel.textContent = `${isDark ? "Light" : "Dark"} mode`;
+  themeToggle.querySelector(".theme-icon").textContent = isDark ? "☀" : "☾";
+  themeMeta.setAttribute("content", isDark ? "#15181d" : "#eeeeee");
+}
+
+applyTheme(currentTheme);
+themeToggle.addEventListener("click", () => {
+  const nextTheme = currentTheme === "dark" ? "light" : "dark";
+  window.localStorage.setItem("vlc-web-theme", nextTheme);
+  applyTheme(nextTheme);
+});
