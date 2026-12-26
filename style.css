@@ -277,3 +277,11 @@ html[data-theme="light"] .round-control:hover:not(:disabled) {
   border-color: #d3d8df;
   background: #e8ebef;
 }
+
+.icon-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
