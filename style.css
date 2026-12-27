@@ -177,7 +177,7 @@ html[data-theme="light"] .track-item.current { border-color: #f5c58f; background
   .app-main {
     position: relative;
     min-height: 0;
-    padding: 10px 10px calc(176px + env(safe-area-inset-bottom));
+    padding: 10px 10px calc(140px + env(safe-area-inset-bottom));
     gap: 10px;
   }
   .mobile-now-playing {

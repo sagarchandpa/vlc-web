@@ -38,6 +38,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 25. Began the `v0.1.0-pre-redesign` visual refresh: replace the VLC-clone chrome with a modern dark/orange responsive player and playlist, using a neutral generated-style artwork tile. Preserve the verified VLC API behavior and omit unsupported navigation/actions.
 26. Set the playlist heading and item count side by side on one row.
 27. Added a dedicated mobile composition: featured now-playing card, scrollable playlist/search, and persistent bottom playback dock. Desktop layout remains unchanged.
+28. Reduced only the mobile reserved dock clearance so the playlist card sits closer to the bottom player without changing desktop spacing.
 
 ## Next
 Verify the refreshed desktop and mobile layouts, all player controls, live status polling, search, and playlist interactions. The archived `v0.1.0-pre-redesign` milestone remains the rollback point before this redesign.
