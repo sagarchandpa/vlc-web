@@ -11,8 +11,9 @@
 2. Check desktop and phone widths: header, player card, playlist toolbar, list, and internal scrolling should fit without overlap or clipping. On phones, confirm the compact player dock stays fixed at the bottom without covering the last rows.
 3. Confirm track name, elapsed/duration, volume, and current-row highlight update from status JSON.
 4. Search a partial name and verify matched text is highlighted. Type outside the field to start search; Ctrl/Cmd+X clears it; Ctrl/Cmd+K focuses/selects it.
+5. Filter out the current item, press the icon-only locate-current button, and verify it refreshes status, clears the filter, and scrolls/highlights the current row.
 5. Test previous/play/pause/next/fullscreen controls, playlist click-to-play, seek, and volume.
-6. Test shortcuts: Space (play/pause), P (previous), N (next), F (fullscreen), arrows (seek/volume), and confirm shortcut keys do not accidentally enter search.
+6. Test shortcuts: Space (play/pause), P (previous), N (next), F (fullscreen), arrows (seek/volume even with search focused), Ctrl/Cmd+K, and Ctrl/Cmd+X. Modified arrows should still move the search caret.
 7. Switch dark/light themes and confirm the selected theme persists after reload.
 8. In DevTools Network, confirm status JSON uses the selected cadence and API calls remain routed through Vite's `/vlc` proxy.
 

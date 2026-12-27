@@ -6,9 +6,10 @@
 - The progress slider previews while moving and commits one seek command on release/change. Seek converts the selected time into a rounded percentage.
 - The volume slider previews while moving and commits the raw integer value on release/change.
 - Keyboard shortcuts: Left/Right seek by 5 seconds; Up/Down adjust volume by 5% of VLC's 0–256 range (about 13 raw units). Holding an arrow key repeats adjustments and groups each brief hold into one slider command after key repeat pauses.
-- Arrow shortcuts are ignored in text/editable fields. On the seek or volume range controls, the same directional mappings are handled explicitly.
+- Arrow shortcuts work globally, including while playlist search is focused: Left/Right seek; Up/Down adjust volume. Ctrl/Alt/Meta+Arrow remains available for normal caret/browser navigation while the search field is focused.
 - Polling responses do not move a slider thumb while that slider is being manipulated. After a command completes, one status fetch reconciles the display.
 - `currentplid` from each status response updates the highlighted playlist row as playback advances.
+- The icon-only playlist-toolbar button refreshes status, clears active search filters if needed, and scrolls to the latest current item without refetching the playlist.
 - Search highlights every matching substring in visible playlist rows. Any printable key typed outside another input starts search immediately; P/N/F/Space and arrow shortcuts keep their transport meanings.
 - Ctrl/Cmd+X clears the search field and restores the full playlist. A visible × clear button appears whenever the search has text, regardless of focus.
 

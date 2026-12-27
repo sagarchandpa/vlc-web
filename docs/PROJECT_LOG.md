@@ -51,6 +51,8 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 38. Reduced mobile volume-slider width to about 40% of the control row and spaced the dock groups apart, preserving usable transport-button hit targets.
 39. Made mobile transport-button gap responsive with `clamp(6px, 3vw, 12px)`, reaching 12px where the viewport allows and shrinking on narrow phones.
 40. Added a persistent visible clear button whenever playlist search has text; it works independently of focus and suppresses the browser's inconsistent native search-clear affordance.
+41. Made unmodified arrow-key seek/volume shortcuts work even while playlist search is focused; modified arrows remain available for caret navigation.
+42. Added an icon-only button at the playlist toolbar's right edge to refresh current status, clear a filter if necessary, and scroll to the currently playing playlist row.
 
 ## Next
 Verify the refreshed desktop and mobile layouts, all player controls, live status polling, search, and playlist interactions. The archived `v0.1.0-pre-redesign` milestone remains the rollback point before this redesign.

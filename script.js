@@ -9,6 +9,7 @@ const list = document.querySelector("#track-list");
 const playlistStatus = document.querySelector("#playlist-status");
 const playlistSearch = document.querySelector("#playlist-search");
 const searchClearButton = document.querySelector("#search-clear");
+const showCurrentTrackButton = document.querySelector("#show-current-track");
 const previousButton = document.querySelector("#previous");
 const playPauseButton = document.querySelector("#play-pause");
 const nextButton = document.querySelector("#next");
@@ -16,6 +17,7 @@ const fullscreenButton = document.querySelector("#fullscreen-toggle");
 const pollRateSelect = document.querySelector("#poll-rate");
 let isSeekInteracting = false;
 let isVolumeInteracting = false;
+let currentPlaylistId = null;
 
 function formatTime(value) {
   const seconds = Math.max(0, Math.floor(Number(value) || 0));
@@ -35,6 +37,7 @@ function showConnectionError(message) {
 function setCurrentPlaylistItem(currentId) {
   if (currentId === undefined || currentId === null || currentId === "") return;
   const normalizedId = String(currentId).trim();
+  currentPlaylistId = normalizedId;
   const rows = list.querySelectorAll(".track-item");
   for (const row of rows) {
     const isCurrent = row.dataset.vlcId === normalizedId;
@@ -376,6 +379,7 @@ async function loadVlcPlaylist() {
         }
       });
       if (track.getAttribute("current") === "current") {
+        if (!currentPlaylistId) currentPlaylistId = numericId;
         row.classList.add("current");
         row.setAttribute("aria-current", "true");
       }
@@ -383,11 +387,35 @@ async function loadVlcPlaylist() {
     }
 
     list.replaceChildren(fragment);
+    if (currentPlaylistId) setCurrentPlaylistItem(currentPlaylistId);
     filterPlaylistRows();
   } catch (error) {
     list.replaceChildren();
     playlistStatus.textContent = "Playlist unavailable";
     console.error("Could not load VLC playlist XML:", error);
+  }
+}
+
+async function showCurrentTrackInPlaylist() {
+  showCurrentTrackButton.setAttribute("aria-busy", "true");
+  try {
+    await refreshVlcStatus();
+    const currentRow = currentPlaylistId
+      ? Array.from(list.querySelectorAll(".track-item"))
+        .find((row) => row.dataset.vlcId === currentPlaylistId)
+      : null;
+    if (!currentRow) {
+      playlistStatus.textContent = "Current track not found in playlist";
+      return;
+    }
+    if (playlistSearch.value) {
+      playlistSearch.value = "";
+      filterPlaylistRows();
+    }
+    setCurrentPlaylistItem(currentPlaylistId);
+    currentRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  } finally {
+    showCurrentTrackButton.removeAttribute("aria-busy");
   }
 }
 
@@ -454,14 +482,16 @@ window.addEventListener("keydown", (event) => {
   }
 
   const target = event.target;
+  const isSearchFocused = target === playlistSearch;
   const isRangeSlider = target instanceof HTMLElement && (target === seek || target === volume);
   const isTyping = target instanceof HTMLElement && (
     target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) && !isRangeSlider
   );
-  if (isTyping || event.altKey || event.ctrlKey || event.metaKey) return;
-
   const arrowKey = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key);
-  if (arrowKey) {
+
+  // Plain arrows remain media shortcuts even while search is focused. Modified arrows
+  // (e.g. Ctrl+Left/Right) are left to the browser for caret navigation.
+  if (arrowKey && !event.altKey && !event.ctrlKey && !event.metaKey && (!isTyping || isSearchFocused)) {
     event.preventDefault();
     if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       const volumeStep = Math.max(1, Math.round((Number(volume.max) - Number(volume.min)) * 0.05));
@@ -471,6 +501,8 @@ window.addEventListener("keydown", (event) => {
     }
     return;
   }
+
+  if (isTyping || event.altKey || event.ctrlKey || event.metaKey) return;
 
   if (key === "p" || key === "n" || key === "f" || key === " ") {
     if (event.repeat) return;
@@ -498,3 +530,4 @@ previousButton.addEventListener("click", () => sendTransportCommand("pl_previous
 playPauseButton.addEventListener("click", () => sendTransportCommand("pl_pause"));
 nextButton.addEventListener("click", () => sendTransportCommand("pl_next"));
 fullscreenButton.addEventListener("click", () => sendTransportCommand("fullscreen"));
+showCurrentTrackButton.addEventListener("click", showCurrentTrackInPlaylist);
