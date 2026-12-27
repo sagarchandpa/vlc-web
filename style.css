@@ -175,8 +175,22 @@ html[data-theme="light"] .track-item.current { border-color: #f5c58f; background
 .mobile-now-playing { display: none; }
 @media (max-width: 600px) {
   .topbar { min-height: 0; padding-top: 7px; padding-bottom: 7px; }
-  .brand-mark, .brand-copy small { display: none; }
-  .brand-copy strong { font-size: 14px; }
+  .brand { display: none; }
+  .topbar { grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; }
+  .header-status { grid-column: 1; grid-row: 1; justify-content: flex-start; gap: 10px; }
+  .theme-toggle { grid-column: 2; grid-row: 1; }
+  .connection-status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #9299a5;
+    vertical-align: 1px;
+  }
+  .connection-status[data-state="connected"]::before { background: #45d483; box-shadow: 0 0 8px #45d48370; }
+  .connection-status[data-state="error"]::before { background: #ff6868; box-shadow: 0 0 8px #ff686870; }
   .poll-rate-label { gap: 0; font-size: 0; }
   #poll-rate { font-size: 11px; }
   .app-main {
