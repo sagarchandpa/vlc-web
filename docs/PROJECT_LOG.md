@@ -33,6 +33,8 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 20. Simplified playlist search: removed the external “Search tracks” label and Ctrl K badge; moved the shortcut hint into the input placeholder and preserved an accessible input label.
 21. Fixed desktop player header clipping by reserving space for connection tools and allowing both metadata lines to fit. Scaled the decorative VLC cone to stay inside its control row rather than overlap the seek bar.
 22. Simplified the volume readout to show only the numeric value, including during slider adjustment.
+23. Removed the full-width theme bar and moved its compact sun/moon toggle into the left-side tool rail, returning vertical space to the player and playlist.
+24. Removed the unused right-side grid gutter from desktop and responsive player layouts so the interface fills the available width.
 
 ## Next
 Verify the three transport controls and confirm Network shows no periodic status requests. Then choose the next interaction.

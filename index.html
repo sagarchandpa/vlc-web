@@ -17,11 +17,6 @@
     <symbol viewBox="0 0 16 16" id="exit-fullscreen"><path fill="currentColor" d="M5.5 0a.5.5 0 0 1 .5.5v4A1.5 1.5 0 0 1 4.5 6h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5m5 0a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 10 4.5v-4a.5.5 0 0 1 .5-.5M0 10.5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 6 11.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5m10 1a1.5 1.5 0 0 1 1.5-1.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0z"></path></symbol>
   </svg>
   <main class="page-shell">
-    <div class="theme-row">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
-        <span class="theme-icon" aria-hidden="true">☀</span><span id="theme-label">Light mode</span>
-      </button>
-    </div>
     <div class="player-layout">
       <aside class="side-tools" aria-label="Player tools">
         <button class="tool-button active" type="button" title="Playlist" aria-label="Playlist">▤</button>
@@ -30,6 +25,7 @@
         <button class="tool-button" type="button" title="Repeat" aria-label="Repeat">↔</button>
         <button class="tool-button" type="button" title="Equalizer" aria-label="Equalizer">▥</button>
         <button class="tool-button" type="button" title="Tools" aria-label="Tools">⚙</button>
+        <button class="tool-button theme-rail-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch theme"><span class="theme-icon" aria-hidden="true">☀</span><span id="theme-label" hidden>Light mode</span></button>
       </aside>
 
       <section class="player" aria-label="VLC-style media player">

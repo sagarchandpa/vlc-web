@@ -3,7 +3,7 @@
 body { margin: 0; min-width: 340px; }
 button, input { font: inherit; }
 .page-shell { width: 100%; margin: 0; }
-.player-layout { display: grid; grid-template-columns: 22px minmax(0, 1fr) 22px; grid-template-rows: 160px 469px; column-gap: 0; }
+.player-layout { display: grid; grid-template-columns: 22px minmax(0, 1fr); grid-template-rows: 160px 469px; column-gap: 0; }
 .player { grid-column: 2; grid-row: 1; overflow: hidden; border: 1px solid #d7d7d7; background: linear-gradient(#fafafa, #ededed 48%, #f1f1f1); box-shadow: inset 0 1px #fff; }
 .side-tools { display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 22px; z-index: 2; }
 .side-tools:first-child { grid-column: 1; grid-row: 1; }
@@ -46,7 +46,7 @@ button, input { font: inherit; }
 .track-item:hover { background: #e5e5e5; }.track-item.selected, .track-item.current { background: #d9eaf1; color: #126d8e; outline: 1px solid #bed7e0; }
 .playlist-status { position: absolute; right: 8px; bottom: 2px; color: #777; font-size: 11px; }
 @media (max-width: 720px) {
-  .player-layout { grid-template-columns: 20px minmax(0, 1fr) 20px; grid-template-rows: auto 300px; }
+  .player-layout { grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: auto 300px; }
   .player { min-height: 158px; }.control-row { padding-left: 9px; gap: 6px; }.transport-controls { gap: 5px; }.round-control { width: 34px; height: 34px; font-size: 16px; line-height: 32px; }.cone { display: none; }.volume-control { width: 125px; }.playlist-panel { height: 300px; }.track-list { height: 231px; }
 }
 @media (max-width: 470px) {
@@ -56,11 +56,9 @@ button, input { font: inherit; }
 /* Theme switch and dark-first palette. */
 :root { color-scheme: dark; }
 body { background: #111419; color: #e7eaf0; }
-.theme-row { display: flex; justify-content: flex-end; margin: 0 0 8px; }
-.theme-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 6px 11px; border: 1px solid #414751; border-radius: 8px; background: #20242b; color: #edf0f5; cursor: pointer; font-size: 13px; }
-.theme-toggle:hover { background: #2a3039; border-color: #687180; }
-.theme-toggle:focus-visible { outline: 2px solid #f6b94d; outline-offset: 2px; }
-.theme-icon { color: #f6c15e; font-size: 16px; }
+.theme-icon { color: #f6c15e; font-size: 13px; line-height: 1; }
+.theme-rail-toggle { display: grid; place-items: center; padding: 0; }
+.theme-rail-toggle:focus-visible { outline: 2px solid #f6b94d; outline-offset: 2px; }
 .player { border-color: #363b44; background: linear-gradient(#272c34, #1c2027 48%, #20242b); box-shadow: inset 0 1px #343a44; }
 .now-playing { border-color: #383e48; }
 .track-title, .track-subtitle, .time-row { color: #e5e8ed; }
@@ -83,8 +81,6 @@ body { background: #111419; color: #e7eaf0; }
 
 html[data-theme="light"] { color-scheme: light; }
 html[data-theme="light"] body { background: #fff; color: #252525; }
-html[data-theme="light"] .theme-toggle { border-color: #d4d4d4; background: linear-gradient(#fff, #eee); color: #292929; }
-html[data-theme="light"] .theme-toggle:hover { background: #fff3d6; border-color: #e4b658; }
 html[data-theme="light"] .theme-icon { color: #536b91; }
 html[data-theme="light"] .player { border-color: #d7d7d7; background: linear-gradient(#fafafa, #ededed 48%, #f1f1f1); box-shadow: inset 0 1px #fff; }
 html[data-theme="light"] .now-playing { border-color: #d8d8d8; }
@@ -115,7 +111,6 @@ html[data-theme="light"] { background: #fff; }
   display: flex;
   flex-direction: column;
 }
-.theme-row { flex: 0 0 auto; }
 .player-layout {
   flex: 1 1 auto;
   min-height: 360px;
@@ -292,7 +287,7 @@ html[data-theme="light"] #poll-rate { border-color: #ccc; background: #fff; colo
 @media (max-width: 600px) {
   body { min-width: 0; }
   .player-layout {
-    grid-template-columns: 22px minmax(0, 1fr) 22px;
+grid-template-columns: 22px minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
   }
   .player { min-width: 0; min-height: 0; }
@@ -345,7 +340,7 @@ html[data-theme="light"] #poll-rate { border-color: #ccc; background: #fff; colo
 }
 
 @media (max-width: 370px) {
-  .player-layout { grid-template-columns: 19px minmax(0, 1fr) 19px; }
+  .player-layout { grid-template-columns: 19px minmax(0, 1fr); }
   .control-row { padding: 7px 5px; }
   .transport-controls { gap: 0; }
   .playlist-search-wrap { margin-left: 22px; }
