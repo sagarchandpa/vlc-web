@@ -20,6 +20,15 @@ const appFullscreenButton = document.querySelector("#app-fullscreen-toggle");
 const pollRateSelect = document.querySelector("#poll-rate");
 let isSeekInteracting = false;
 let isVolumeInteracting = false;
+const shuffleMobileLayout = window.matchMedia("(max-width: 760px), (pointer: coarse)");
+function syncShuffleVisibility() {
+  const mobile = shuffleMobileLayout.matches;
+  shuffleButton.hidden = mobile;
+  if (mobile) shuffleButton.style.setProperty("display", "none", "important");
+  else shuffleButton.style.removeProperty("display");
+}
+syncShuffleVisibility();
+shuffleMobileLayout.addEventListener("change", syncShuffleVisibility);
 let currentPlaylistId = null;
 
 function formatTime(value) {
