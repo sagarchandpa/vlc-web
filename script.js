@@ -422,8 +422,14 @@ async function showCurrentTrackInPlaylist() {
       filterPlaylistRows();
     }
     setCurrentPlaylistItem(currentPlaylistId);
-    currentRow.scrollIntoView({ block: "nearest" });
-    list.scrollTo({ left: 0, top: list.scrollTop, behavior: "smooth" });
+    const listRect = list.getBoundingClientRect();
+    const rowRect = currentRow.getBoundingClientRect();
+    const rowTopInList = rowRect.top - listRect.top + list.scrollTop - list.clientTop;
+    const centeredTop = rowTopInList - (list.clientHeight - currentRow.offsetHeight) / 2;
+    const maxTop = list.scrollHeight - list.clientHeight;
+    const top = Math.max(0, Math.min(maxTop, centeredTop));
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    list.scrollTo({ left: 0, top, behavior });
   } finally {
     showCurrentTrackButton.removeAttribute("aria-busy");
   }
