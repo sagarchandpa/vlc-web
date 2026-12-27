@@ -228,7 +228,7 @@ html[data-theme="light"] .track-match { background: #ffcf8a; color: #5b3205; }
   .player-card .now-playing { gap: 6px; }
   .player-card .time-row { font-size: 10px; }
   .player-card .control-row { justify-content: space-between; gap: 10px; padding-top: 8px; }
-  .player-card .transport-controls { flex: 0 0 auto; gap: 6px; }
+  .player-card .transport-controls { flex: 0 0 auto; gap: clamp(6px, 3vw, 12px); }
   .player-card .control-button { width: 31px; height: 31px; border-radius: 8px; }
   .player-card .control-button.primary-control { width: 35px; height: 35px; border-radius: 50%; }
   .player-card .transport-icon { width: 15px; height: 15px; }
