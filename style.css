@@ -227,12 +227,12 @@ html[data-theme="light"] .track-match { background: #ffcf8a; color: #5b3205; }
   .player-card .track-title { font-size: 11px; }
   .player-card .now-playing { gap: 6px; }
   .player-card .time-row { font-size: 10px; }
-  .player-card .control-row { justify-content: flex-start; gap: 14px; padding-top: 8px; }
+  .player-card .control-row { justify-content: space-between; gap: 10px; padding-top: 8px; }
   .player-card .transport-controls { flex: 0 0 auto; gap: 6px; }
   .player-card .control-button { width: 31px; height: 31px; border-radius: 8px; }
   .player-card .control-button.primary-control { width: 35px; height: 35px; border-radius: 50%; }
   .player-card .transport-icon { width: 15px; height: 15px; }
-  .player-card .volume-control { flex: 1 1 0; width: auto; min-width: 0; gap: 6px; }
+  .player-card .volume-control { flex: 0 1 40%; width: 40%; max-width: 190px; min-width: 100px; gap: 6px; }
   .player-card .volume-label { display: none; }
   .playlist-panel { flex: 1 1 auto; min-height: 0; }
   .playlist-toolbar { align-items: center; flex-direction: row; gap: 10px; padding: 11px 12px; }
