@@ -59,8 +59,8 @@ function applyStatus(data) {
       setSliderFill(volume, Number(volume.max));
     }
     if (!isVolumeInteracting) {
-      volumeValue.textContent = `${rawVolume} (VLC value)`;
-      volumeValue.value = `${rawVolume} (VLC value)`;
+      volumeValue.textContent = String(rawVolume);
+      volumeValue.value = String(rawVolume);
     }
   } else {
     volumeValue.textContent = "unavailable";
@@ -139,8 +139,8 @@ seek.addEventListener("change", () => {
 volume.addEventListener("input", () => {
   isVolumeInteracting = true;
   const value = Math.round(Number(volume.value));
-  volumeValue.textContent = `${value} (pending)`;
-  volumeValue.value = `${value} (pending)`;
+  volumeValue.textContent = String(value);
+  volumeValue.value = String(value);
   setSliderFill(volume, Number(volume.max));
 });
 volume.addEventListener("change", () => {

@@ -32,6 +32,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 19. Removed nonfunctional eject, stop, shuffle, and video-view controls. On phones, the remaining working transport controls and volume slider now share a compact row.
 20. Simplified playlist search: removed the external “Search tracks” label and Ctrl K badge; moved the shortcut hint into the input placeholder and preserved an accessible input label.
 21. Fixed desktop player header clipping by reserving space for connection tools and allowing both metadata lines to fit. Scaled the decorative VLC cone to stay inside its control row rather than overlap the seek bar.
+22. Simplified the volume readout to show only the numeric value, including during slider adjustment.
 
 ## Next
 Verify the three transport controls and confirm Network shows no periodic status requests. Then choose the next interaction.
