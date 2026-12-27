@@ -78,9 +78,33 @@ button { color: inherit; }
 .playlist-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .playlist-toolbar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
 .playlist-status { flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
-.playlist-search-wrap { flex: 0 1 400px; width: min(400px, 48%); min-width: 0; }
-.playlist-search { width: 100%; height: 38px; padding: 0 12px; border: 1px solid #353b46; border-radius: 9px; outline: none; background: #20242c; color: var(--text); font-size: 13px; }
+.playlist-search-wrap { position: relative; flex: 0 1 400px; width: min(400px, 48%); min-width: 0; }
+.playlist-search { width: 100%; height: 38px; padding: 0 38px 0 12px; border: 1px solid #353b46; border-radius: 9px; outline: none; background: #20242c; color: var(--text); font-size: 13px; }
 .playlist-search::placeholder { color: #9098a5; }
+.playlist-search::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #aeb5c0;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+.search-clear:hover { background: #2b3039; color: #fff; }
+.search-clear:focus-visible { outline: none; }
+.search-clear[hidden] { display: none; }
+html[data-theme="light"] .search-clear { color: #707782; }
+html[data-theme="light"] .search-clear:hover { background: #e9ecf0; color: #20232a; }
 .playlist-search:hover, .playlist-search:focus, .playlist-search:focus-visible {
   border-color: #353b46;
   outline: none;

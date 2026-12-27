@@ -8,6 +8,7 @@ const connectionStatus = document.querySelector("#connection-status");
 const list = document.querySelector("#track-list");
 const playlistStatus = document.querySelector("#playlist-status");
 const playlistSearch = document.querySelector("#playlist-search");
+const searchClearButton = document.querySelector("#search-clear");
 const previousButton = document.querySelector("#previous");
 const playPauseButton = document.querySelector("#play-pause");
 const nextButton = document.querySelector("#next");
@@ -207,6 +208,7 @@ function renderSearchHighlight(row, originalName, query) {
 }
 
 function filterPlaylistRows() {
+  searchClearButton.hidden = playlistSearch.value.length === 0;
   const query = playlistSearch.value.trim().toLocaleLowerCase();
   const rows = Array.from(list.querySelectorAll(".track-item"));
   let visibleCount = 0;
@@ -416,6 +418,11 @@ themeToggle.addEventListener("click", () => {
 });
 
 playlistSearch.addEventListener("input", filterPlaylistRows);
+searchClearButton.addEventListener("click", () => {
+  playlistSearch.value = "";
+  filterPlaylistRows();
+  playlistSearch.focus();
+});
 const arrowCommitTimers = new WeakMap();
 function adjustSliderFromArrow(slider, delta) {
   const min = Number(slider.min) || 0;

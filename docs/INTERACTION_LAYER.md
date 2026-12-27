@@ -10,7 +10,7 @@
 - Polling responses do not move a slider thumb while that slider is being manipulated. After a command completes, one status fetch reconciles the display.
 - `currentplid` from each status response updates the highlighted playlist row as playback advances.
 - Search highlights every matching substring in visible playlist rows. Any printable key typed outside another input starts search immediately; P/N/F/Space and arrow shortcuts keep their transport meanings.
-- Ctrl/Cmd+X clears the search field and restores the full playlist.
+- Ctrl/Cmd+X clears the search field and restores the full playlist. A visible × clear button appears whenever the search has text, regardless of focus.
 
 ## Verified VLC requests
 

@@ -50,6 +50,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 37. Removed the glow shadows from the primary play/pause button and header brand mark while preserving their solid accent fills.
 38. Reduced mobile volume-slider width to about 40% of the control row and spaced the dock groups apart, preserving usable transport-button hit targets.
 39. Made mobile transport-button gap responsive with `clamp(6px, 3vw, 12px)`, reaching 12px where the viewport allows and shrinking on narrow phones.
+40. Added a persistent visible clear button whenever playlist search has text; it works independently of focus and suppresses the browser's inconsistent native search-clear affordance.
 
 ## Next
 Verify the refreshed desktop and mobile layouts, all player controls, live status polling, search, and playlist interactions. The archived `v0.1.0-pre-redesign` milestone remains the rollback point before this redesign.
