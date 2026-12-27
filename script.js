@@ -15,6 +15,7 @@ const playPauseButton = document.querySelector("#play-pause");
 const nextButton = document.querySelector("#next");
 const fullscreenButton = document.querySelector("#fullscreen-toggle");
 const cropButton = document.querySelector("#crop-video");
+const appFullscreenButton = document.querySelector("#app-fullscreen-toggle");
 const pollRateSelect = document.querySelector("#poll-rate");
 let isSeekInteracting = false;
 let isVolumeInteracting = false;
@@ -260,6 +261,39 @@ function updateFullscreenControl(isFullscreen) {
   fullscreenButton.title = label;
   fullscreenButton.dataset.state = String(isFullscreen);
 }
+
+function updateAppFullscreenButton() {
+  const isFullscreen = Boolean(document.fullscreenElement);
+  appFullscreenButton.querySelector("use").setAttribute("href", isFullscreen ? "#exit-fullscreen" : "#fullscreen");
+  const label = isFullscreen ? "Exit app fullscreen" : "Enter app fullscreen";
+  appFullscreenButton.setAttribute("aria-label", label);
+  appFullscreenButton.title = label;
+  appFullscreenButton.setAttribute("aria-pressed", String(isFullscreen));
+}
+
+async function toggleAppFullscreen() {
+  if (document.fullscreenElement) {
+    await document.exitFullscreen();
+    return;
+  }
+  if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) {
+    appFullscreenButton.title = "Fullscreen is not supported by this browser";
+    return;
+  }
+  try {
+    await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+  } catch (error) {
+    // Some browsers reject the navigationUI option; retry the standard request.
+    try {
+      await document.documentElement.requestFullscreen();
+    } catch (fallbackError) {
+      console.warn("Could not enter browser fullscreen:", fallbackError || error);
+      appFullscreenButton.title = "Could not enter fullscreen";
+    }
+  }
+}
+
+document.addEventListener("fullscreenchange", updateAppFullscreenButton);
 
 function applyTransportResponse(xml) {
   const currentId = xml.querySelector("currentplid")?.textContent?.trim();
@@ -549,4 +583,7 @@ nextButton.addEventListener("click", () => sendTransportCommand("pl_next"));
 cropButton.addEventListener("click", () => sendTransportCommand("key", { val: "crop" }));
 
 fullscreenButton.addEventListener("click", () => sendTransportCommand("fullscreen"));
+appFullscreenButton.addEventListener("click", () => toggleAppFullscreen().catch((error) => {
+  console.warn("Browser fullscreen toggle failed:", error);
+}));
 showCurrentTrackButton.addEventListener("click", showCurrentTrackInPlaylist);
