@@ -541,5 +541,6 @@ previousButton.addEventListener("click", () => sendTransportCommand("pl_previous
 playPauseButton.addEventListener("click", () => sendTransportCommand("pl_pause"));
 nextButton.addEventListener("click", () => sendTransportCommand("pl_next"));
 cropButton.addEventListener("click", () => sendTransportCommand("key", { val: "crop" }));
+
 fullscreenButton.addEventListener("click", () => sendTransportCommand("fullscreen"));
 showCurrentTrackButton.addEventListener("click", showCurrentTrackInPlaylist);
