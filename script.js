@@ -18,6 +18,67 @@ const fullscreenButton = document.querySelector("#fullscreen-toggle");
 const cropButton = document.querySelector("#crop-video");
 const appFullscreenButton = document.querySelector("#app-fullscreen-toggle");
 const pollRateSelect = document.querySelector("#poll-rate");
+const mobilePlayerDock = document.querySelector("#mobile-player-dock");
+const dockResizeHandle = document.querySelector("#dock-resize-handle");
+const mobileDockMedia = window.matchMedia("(max-width: 600px)");
+const dockHeightStorageKey = "vlc-web-mobile-dock-height";
+const minDockHeight = 176;
+let dockDrag = null;
+function getMaxDockHeight() {
+  return Math.max(minDockHeight, Math.floor(window.innerHeight * 0.78));
+}
+function setDockHeight(height, persist = false) {
+  const max = getMaxDockHeight();
+  const clamped = Math.max(minDockHeight, Math.min(max, Math.round(height)));
+  document.documentElement.style.setProperty("--mobile-dock-height", `${clamped}px`);
+  dockResizeHandle.setAttribute("aria-valuemin", String(minDockHeight));
+  dockResizeHandle.setAttribute("aria-valuemax", String(max));
+  dockResizeHandle.setAttribute("aria-valuenow", String(clamped));
+  if (persist) window.localStorage.setItem(dockHeightStorageKey, String(clamped));
+}
+function syncDockHeight() {
+  if (!mobileDockMedia.matches) {
+    document.documentElement.style.removeProperty("--mobile-dock-height");
+    return;
+  }
+  const savedHeight = Number(window.localStorage.getItem(dockHeightStorageKey));
+  setDockHeight(Number.isFinite(savedHeight) && savedHeight >= minDockHeight ? savedHeight : 220);
+}
+syncDockHeight();
+mobileDockMedia.addEventListener("change", syncDockHeight);
+window.addEventListener("resize", () => {
+  if (mobileDockMedia.matches) {
+    const current = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mobile-dock-height")) || 220;
+    setDockHeight(current);
+  }
+});
+dockResizeHandle.addEventListener("pointerdown", (event) => {
+  if (!mobileDockMedia.matches || event.button !== 0) return;
+  dockDrag = { pointerId: event.pointerId, startY: event.clientY, startHeight: mobilePlayerDock.getBoundingClientRect().height };
+  dockResizeHandle.setPointerCapture(event.pointerId);
+  event.preventDefault();
+});
+dockResizeHandle.addEventListener("pointermove", (event) => {
+  if (!dockDrag || event.pointerId !== dockDrag.pointerId) return;
+  setDockHeight(dockDrag.startHeight + dockDrag.startY - event.clientY);
+});
+function finishDockDrag(event) {
+  if (!dockDrag || event.pointerId !== dockDrag.pointerId) return;
+  const height = mobilePlayerDock.getBoundingClientRect().height;
+  dockDrag = null;
+  setDockHeight(height, true);
+}
+dockResizeHandle.addEventListener("pointerup", finishDockDrag);
+dockResizeHandle.addEventListener("pointercancel", finishDockDrag);
+dockResizeHandle.addEventListener("keydown", (event) => {
+  if (!mobileDockMedia.matches) return;
+  const current = mobilePlayerDock.getBoundingClientRect().height;
+  const step = event.shiftKey ? 64 : 24;
+  if (event.key === "ArrowUp") { event.preventDefault(); setDockHeight(current + step, true); }
+  else if (event.key === "ArrowDown") { event.preventDefault(); setDockHeight(current - step, true); }
+  else if (event.key === "Home") { event.preventDefault(); setDockHeight(minDockHeight, true); }
+  else if (event.key === "End") { event.preventDefault(); setDockHeight(getMaxDockHeight(), true); }
+});
 let isSeekInteracting = false;
 let isVolumeInteracting = false;
 const shuffleMobileLayout = window.matchMedia("(max-width: 760px), (pointer: coarse)");
