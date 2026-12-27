@@ -14,6 +14,7 @@ const previousButton = document.querySelector("#previous");
 const playPauseButton = document.querySelector("#play-pause");
 const nextButton = document.querySelector("#next");
 const fullscreenButton = document.querySelector("#fullscreen-toggle");
+const cropButton = document.querySelector("#crop-video");
 const pollRateSelect = document.querySelector("#poll-rate");
 let isSeekInteracting = false;
 let isVolumeInteracting = false;
@@ -269,14 +270,14 @@ function applyTransportResponse(xml) {
 }
 
 let transportRequestInFlight = false;
-async function sendTransportCommand(command) {
+async function sendTransportCommand(command, extraParams = {}) {
   if (transportRequestInFlight) return;
   transportRequestInFlight = true;
-  for (const button of [previousButton, playPauseButton, nextButton]) {
+  for (const button of [previousButton, playPauseButton, nextButton, cropButton, fullscreenButton]) {
     button.setAttribute("aria-busy", "true");
   }
   try {
-    const params = new URLSearchParams({ command });
+    const params = new URLSearchParams({ command, ...extraParams });
     const response = await fetch(`/vlc/requests/status.xml?${params}`, { method: "GET", cache: "no-store" });
     if (!response.ok) {
       throw new Error(`VLC ${command} command returned HTTP ${response.status}`);
@@ -299,7 +300,7 @@ async function sendTransportCommand(command) {
     console.error(`Could not send VLC ${command} command:`, error);
   } finally {
     transportRequestInFlight = false;
-    for (const button of [previousButton, playPauseButton, nextButton]) {
+    for (const button of [previousButton, playPauseButton, nextButton, cropButton, fullscreenButton]) {
       button.removeAttribute("aria-busy");
     }
   }
@@ -513,12 +514,13 @@ window.addEventListener("keydown", (event) => {
 
   if (isTyping || event.altKey || event.ctrlKey || event.metaKey) return;
 
-  if (key === "p" || key === "n" || key === "f" || key === " ") {
+  if (key === "p" || key === "n" || key === "f" || key === "c" || key === " ") {
     if (event.repeat) return;
     event.preventDefault();
     if (key === "p") sendTransportCommand("pl_previous");
     else if (key === "n") sendTransportCommand("pl_next");
     else if (key === "f") sendTransportCommand("fullscreen");
+    else if (key === "c") sendTransportCommand("key", { val: "crop" });
     else sendTransportCommand("pl_pause");
     return;
   }
@@ -538,5 +540,6 @@ window.addEventListener("keydown", (event) => {
 previousButton.addEventListener("click", () => sendTransportCommand("pl_previous"));
 playPauseButton.addEventListener("click", () => sendTransportCommand("pl_pause"));
 nextButton.addEventListener("click", () => sendTransportCommand("pl_next"));
+cropButton.addEventListener("click", () => sendTransportCommand("key", { val: "crop" }));
 fullscreenButton.addEventListener("click", () => sendTransportCommand("fullscreen"));
 showCurrentTrackButton.addEventListener("click", showCurrentTrackInPlaylist);

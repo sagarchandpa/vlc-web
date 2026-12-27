@@ -59,3 +59,9 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 
 ## Next
 Verify the refreshed desktop and mobile layouts, all player controls, live status polling, search, and playlist interactions. The archived `v0.1.0-pre-redesign` milestone remains the rollback point before this redesign.
+
+## Video crop cycling control (test implementation)
+- Added a crop icon control and bound the `C` shortcut to VLC's HTTP hotkey simulation request: `command=key&val=key-crop`.
+- The request follows VLC's documented `key-crop` hotkey identifier and the HTTP Lua interface's `key` command. This has not yet been tested against the user's VLC version/configuration; use the button or `C` and report whether VLC cycles its crop modes.
+- `C` does not trigger while typing into an input/search, preserving text entry behavior.
+- Follow-up correction: the HTTP Lua handler prepends `key-` to `val`; the parameter must therefore be `crop`, not `key-crop`. Sending `key-crop` formed the invalid hotkey name `key-key-crop`. Updated the button and `C` shortcut to send `val=crop`.
