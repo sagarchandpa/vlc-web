@@ -41,6 +41,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 28. Reduced only the mobile reserved dock clearance so the playlist card sits closer to the bottom player without changing desktop spacing.
 29. Condensed the mobile top header: hide the logo/subtitle, keep the brand name on one line, and remove the visible Refresh label while retaining the interval selector. Desktop header remains unchanged.
 30. Simplified the mobile header further: hide the brand name, put the live connection/playback state with a state-colored dot, refresh selector, and theme toggle on one horizontal row. Desktop remains unchanged.
+31. Removed the duplicate mobile featured-track card because the persistent bottom player dock already shows the current media; this returns vertical space to the playlist.
 
 ## Next
 Verify the refreshed desktop and mobile layouts, all player controls, live status polling, search, and playlist interactions. The archived `v0.1.0-pre-redesign` milestone remains the rollback point before this redesign.
