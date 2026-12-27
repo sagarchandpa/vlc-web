@@ -135,8 +135,9 @@ html[data-theme="light"] .playlist-search:focus-visible {
   background: #f5f6f8;
 }
 .track-list { flex: 1 1 auto; min-height: 0; margin: 0; padding: 8px; overflow-x: hidden; overflow-y: auto; list-style: none; overscroll-behavior: contain; scrollbar-color: #49515e #1a1d23; }
-.track-item { min-height: 44px; display: flex; align-items: center; overflow: hidden; padding: 7px 12px; border: 1px solid transparent; border-radius: 9px; color: #dce0e6; font-size: 13px; font-weight: 500; line-height: 1.35; cursor: pointer; }
-.track-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-item { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 16px; overflow: hidden; padding: 7px 12px; border: 1px solid transparent; border-radius: 9px; color: #dce0e6; font-size: 13px; font-weight: 500; line-height: 1.35; cursor: pointer; }
+.track-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-duration { flex: 0 0 auto; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .track-item:hover { background: #232832; }
 .track-item:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -2px; }
 .track-item.current { border-color: #71461f; background: linear-gradient(90deg, #65370f88, #33271e66); color: #ffc078; }
@@ -280,6 +281,8 @@ html[data-theme="light"] .track-match { background: #ffcf8a; color: #5b3205; }
   .playlist-toolbar { align-items: center; flex-direction: row; gap: 10px; padding: 11px 12px; }
   .playlist-search-wrap { flex: 1 1 auto; width: auto; }
   .playlist-search { height: 36px; }
-  .track-list { padding: 5px; }
-  .track-item { min-height: 43px; padding: 7px 10px; font-size: 12px; }
+  .track-list { padding: 5px; overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+  .track-item { width: max-content; min-width: 100%; max-width: none; min-height: 43px; justify-content: flex-start; gap: 0; padding: 7px 10px; font-size: 12px; }
+  .track-name { flex: 0 0 auto; min-width: max-content; overflow: visible; text-overflow: clip; }
+  .track-duration { display: none; }
 }

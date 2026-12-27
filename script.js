@@ -364,6 +364,14 @@ async function loadVlcPlaylist() {
       label.className = "track-name";
       label.textContent = name;
       row.append(label);
+      const trackDuration = Number(track.getAttribute("duration"));
+      if (track.hasAttribute("duration") && Number.isFinite(trackDuration) && trackDuration > 0) {
+        const durationLabel = document.createElement("span");
+        durationLabel.className = "track-duration";
+        durationLabel.textContent = formatTime(trackDuration);
+        durationLabel.setAttribute("aria-label", `Duration ${formatTime(trackDuration)}`);
+        row.append(durationLabel);
+      }
       row.title = `Play ${name}`;
       row.setAttribute("role", "button");
       row.tabIndex = 0;

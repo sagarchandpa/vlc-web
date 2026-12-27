@@ -8,8 +8,8 @@
 
 ## Verify
 1. Open with Vite at `http://localhost:5173` while VLC's HTTP interface is available.
-2. Check desktop and phone widths: header, player card, playlist toolbar, list, and internal scrolling should fit without overlap or clipping. On phones, confirm the compact player dock stays fixed at the bottom without covering the last rows.
-3. Confirm track name, elapsed/duration, volume, and current-row highlight update from status JSON.
+2. Check desktop and phone widths: header, player card, playlist toolbar, list, and internal scrolling should fit without overlap or clipping. On phones, confirm the compact player dock stays fixed at the bottom without covering the last rows, and horizontally swipe the playlist to inspect long filenames.
+3. Confirm track name, elapsed/duration, volume, and current-row highlight update from status JSON. Verify playlist row lengths appear on desktop and stay hidden on mobile.
 4. Search a partial name and verify matched text is highlighted. Type outside the field to start search; Ctrl/Cmd+X clears it; Ctrl/Cmd+K focuses/selects it.
 5. Filter out the current item, press the icon-only locate-current button, and verify it refreshes status, clears the filter, and scrolls/highlights the current row.
 5. Test previous/play/pause/next/fullscreen controls, playlist click-to-play, seek, and volume.
