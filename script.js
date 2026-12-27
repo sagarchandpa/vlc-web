@@ -1,7 +1,4 @@
 const title = document.querySelector("#track-title");
-const subtitle = document.querySelector("#track-subtitle");
-const mobileTitle = document.querySelector("#mobile-track-title");
-const mobileSubtitle = document.querySelector("#mobile-track-subtitle");
 const elapsed = document.querySelector("#elapsed");
 const duration = document.querySelector("#duration");
 const seek = document.querySelector("#seek");
@@ -37,16 +34,12 @@ function showConnectionError(message) {
 function applyStatus(data) {
   const metadata = data.information?.category?.meta ?? {};
   const filename = metadata.filename || data.information?.title || "VLC is connected — no current media title";
-  const version = data.version ? `VLC ${data.version}` : "VLC";
   const state = data.state || "unknown state";
   const totalSeconds = Number(data.length) || 0;
   const currentSeconds = Number(data.time) || 0;
   const rawVolume = Number(data.volume);
 
   title.textContent = filename;
-  subtitle.textContent = `${version} · ${state}`;
-  mobileTitle.textContent = filename;
-  mobileSubtitle.textContent = `${version} · ${state}`;
   if (!isSeekInteracting) elapsed.textContent = formatTime(currentSeconds);
   duration.textContent = formatTime(totalSeconds);
 
