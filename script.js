@@ -1,5 +1,7 @@
 const title = document.querySelector("#track-title");
 const subtitle = document.querySelector("#track-subtitle");
+const mobileTitle = document.querySelector("#mobile-track-title");
+const mobileSubtitle = document.querySelector("#mobile-track-subtitle");
 const elapsed = document.querySelector("#elapsed");
 const duration = document.querySelector("#duration");
 const seek = document.querySelector("#seek");
@@ -43,6 +45,8 @@ function applyStatus(data) {
 
   title.textContent = filename;
   subtitle.textContent = `${version} · ${state}`;
+  mobileTitle.textContent = filename;
+  mobileSubtitle.textContent = `${version} · ${state}`;
   if (!isSeekInteracting) elapsed.textContent = formatTime(currentSeconds);
   duration.textContent = formatTime(totalSeconds);
 

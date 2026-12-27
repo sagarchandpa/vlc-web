@@ -170,3 +170,65 @@ html[data-theme="light"] .track-item.current { border-color: #f5c58f; background
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Phone composition: featured track, playlist, and a persistent compact player dock. */
+.mobile-now-playing { display: none; }
+@media (max-width: 600px) {
+  .app-main {
+    position: relative;
+    min-height: 0;
+    padding: 10px 10px calc(176px + env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .mobile-now-playing {
+    flex: 0 0 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--surface);
+  }
+  .mobile-now-playing .art-tile { width: 48px; height: 48px; flex-basis: 48px; }
+  .mobile-now-playing .track-copy { min-width: 0; }
+  .mobile-now-playing .track-title { font-size: 13px; }
+  .mobile-now-playing .track-subtitle { font-size: 10px; }
+  .player-card {
+    position: fixed;
+    z-index: 8;
+    left: 10px;
+    right: 10px;
+    bottom: calc(7px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 42dvh;
+    overflow-y: auto;
+    padding: 10px 12px 9px;
+    border-radius: 14px;
+    background: #171a20f5;
+    box-shadow: 0 -8px 28px #0007;
+    backdrop-filter: blur(14px);
+  }
+  html[data-theme="light"] .player-card { background: #fffffff2; }
+  .player-card .track-info { gap: 9px; }
+  .player-card .art-tile { width: 34px; height: 34px; flex-basis: 34px; border-radius: 8px; }
+  .player-card .art-tile span { font-size: 20px; }
+  .player-card .track-title { font-size: 11px; }
+  .player-card .track-subtitle { font-size: 9px; }
+  .player-card .now-playing { gap: 6px; }
+  .player-card .time-row { font-size: 10px; }
+  .player-card .control-row { gap: 6px; padding-top: 8px; }
+  .player-card .transport-controls { gap: 1px; }
+  .player-card .control-button { width: 31px; height: 31px; border-radius: 8px; }
+  .player-card .control-button.primary-control { width: 35px; height: 35px; border-radius: 50%; }
+  .player-card .transport-icon { width: 15px; height: 15px; }
+  .player-card .volume-control { width: 39%; min-width: 96px; gap: 6px; }
+  .player-card .volume-label { display: none; }
+  .playlist-panel { flex: 1 1 auto; min-height: 0; }
+  .playlist-toolbar { align-items: stretch; flex-direction: column; gap: 8px; padding: 11px 12px; }
+  .playlist-search-wrap { width: 100%; }
+  .playlist-search { height: 36px; }
+  .track-list { padding: 5px; }
+  .track-item { min-height: 43px; padding: 7px 10px; font-size: 12px; }
+}

@@ -17,7 +17,8 @@ Use the supplied reference as visual direction: a clean desktop/mobile media UI 
 - Shared top bar: brand, connection/state, refresh cadence, theme toggle.
 - Player card: generic artwork, track title/status, time/progress, transport, volume.
 - Playlist card: title/count, search, internally scrolling track rows.
-- On mobile, the same sections stack, controls reduce to thumb-friendly sizing, and only the track list scrolls within the viewport.
+- On mobile, a featured current-track card sits above the scrollable playlist; the full transport/progress/volume controls form a persistent bottom player dock. Track list scrolling remains isolated within the playlist panel.
+- Unsupported Network/More bottom-nav tabs from the visual reference are intentionally omitted; the current interface exposes only working functionality.
 
 ## Milestone / rollback
 The prior UI is saved as `v0.1.0-pre-redesign`. See `MILESTONES.md` for tag instructions and the archived snapshot.

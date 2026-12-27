@@ -8,7 +8,7 @@
 
 ## Verify
 1. Open with Vite at `http://localhost:5173` while VLC's HTTP interface is available.
-2. Check desktop and phone widths: brand/status header, player card, playlist search, list, and internal scrolling should fit without overlap or clipping.
+2. Check desktop and phone widths: brand/status header, player card, playlist search, list, and internal scrolling should fit without overlap or clipping. On phones, confirm the featured track card stays above the list and the compact player dock remains fixed at the bottom without covering the last rows.
 3. Confirm title/subtitle, elapsed/duration, and volume update from status JSON.
 4. Test previous/play/pause/next/fullscreen controls, search, playlist click-to-play, seek, and volume.
 5. Test shortcuts: Space (play/pause), P (previous), N (next), F (fullscreen), arrows (seek/volume), and Ctrl/Cmd+K (search focus). Text input should not trigger transport keys.
