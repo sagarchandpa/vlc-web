@@ -31,6 +31,18 @@ function showConnectionError(message) {
   connectionStatus.dataset.state = "error";
 }
 
+function setCurrentPlaylistItem(currentId) {
+  if (currentId === undefined || currentId === null || currentId === "") return;
+  const normalizedId = String(currentId).trim();
+  const rows = list.querySelectorAll(".track-item");
+  for (const row of rows) {
+    const isCurrent = row.dataset.vlcId === normalizedId;
+    row.classList.toggle("current", isCurrent);
+    if (isCurrent) row.setAttribute("aria-current", "true");
+    else row.removeAttribute("aria-current");
+  }
+}
+
 function applyStatus(data) {
   const metadata = data.information?.category?.meta ?? {};
   const filename = metadata.filename || data.information?.title || "VLC is connected — no current media title";
@@ -40,6 +52,7 @@ function applyStatus(data) {
   const rawVolume = Number(data.volume);
 
   title.textContent = filename;
+  setCurrentPlaylistItem(data.currentplid);
   if (!isSeekInteracting) elapsed.textContent = formatTime(currentSeconds);
   duration.textContent = formatTime(totalSeconds);
 
@@ -170,14 +183,39 @@ pollRateSelect.addEventListener("change", () => {
 });
 startStatusRefresh();
 
+function renderSearchHighlight(row, originalName, query) {
+  const label = row.querySelector(".track-name");
+  if (!query) {
+    label.textContent = originalName;
+    return;
+  }
+  const foldedName = originalName.toLocaleLowerCase();
+  const fragment = document.createDocumentFragment();
+  let cursor = 0;
+  let matchIndex = foldedName.indexOf(query, cursor);
+  while (matchIndex !== -1) {
+    if (matchIndex > cursor) fragment.append(document.createTextNode(originalName.slice(cursor, matchIndex)));
+    const mark = document.createElement("mark");
+    mark.className = "track-match";
+    mark.textContent = originalName.slice(matchIndex, matchIndex + query.length);
+    fragment.append(mark);
+    cursor = matchIndex + query.length;
+    matchIndex = foldedName.indexOf(query, cursor);
+  }
+  if (cursor < originalName.length) fragment.append(document.createTextNode(originalName.slice(cursor)));
+  label.replaceChildren(fragment);
+}
+
 function filterPlaylistRows() {
   const query = playlistSearch.value.trim().toLocaleLowerCase();
   const rows = Array.from(list.querySelectorAll(".track-item"));
   let visibleCount = 0;
 
   for (const row of rows) {
-    const matches = row.textContent.toLocaleLowerCase().includes(query);
+    const name = row.dataset.trackName || row.textContent;
+    const matches = name.toLocaleLowerCase().includes(query);
     row.hidden = !matches;
+    renderSearchHighlight(row, name, query);
     if (matches) visibleCount += 1;
   }
 
@@ -219,18 +257,7 @@ function updateFullscreenControl(isFullscreen) {
 
 function applyTransportResponse(xml) {
   const currentId = xml.querySelector("currentplid")?.textContent?.trim();
-  if (currentId) {
-    const currentRow = Array.from(list.querySelectorAll(".track-item"))
-      .find((item) => item.dataset.vlcId === currentId);
-    for (const item of list.querySelectorAll(".track-item")) {
-      item.classList.remove("current");
-      item.removeAttribute("aria-current");
-    }
-    if (currentRow) {
-      currentRow.classList.add("current");
-      currentRow.setAttribute("aria-current", "true");
-    }
-  }
+  setCurrentPlaylistItem(currentId);
   const state = xml.querySelector("state")?.textContent?.trim();
   if (state) updatePlayPauseControl(state);
   return currentId;
@@ -327,7 +354,11 @@ async function loadVlcPlaylist() {
       const name = getXmlItemName(track);
       const row = document.createElement("li");
       row.className = "track-item";
-      row.textContent = name;
+      row.dataset.trackName = name;
+      const label = document.createElement("span");
+      label.className = "track-name";
+      label.textContent = name;
+      row.append(label);
       row.title = `Play ${name}`;
       row.setAttribute("role", "button");
       row.tabIndex = 0;
@@ -398,48 +429,61 @@ function adjustSliderFromArrow(slider, delta) {
 }
 
 window.addEventListener("keydown", (event) => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+  const key = event.key.toLowerCase();
+  const hasCommandModifier = event.ctrlKey || event.metaKey;
+
+  if (hasCommandModifier && key === "k") {
     event.preventDefault();
     playlistSearch.focus();
     playlistSearch.select();
     return;
   }
+  if (hasCommandModifier && key === "x") {
+    event.preventDefault();
+    playlistSearch.value = "";
+    playlistSearch.focus();
+    playlistSearch.dispatchEvent(new Event("input", { bubbles: true }));
+    return;
+  }
 
   const target = event.target;
-  const arrowKey = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key);
   const isRangeSlider = target instanceof HTMLElement && (target === seek || target === volume);
   const isTyping = target instanceof HTMLElement && (
     target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) && !isRangeSlider
   );
-  if (event.altKey || event.ctrlKey || event.metaKey || isTyping) return;
+  if (isTyping || event.altKey || event.ctrlKey || event.metaKey) return;
 
+  const arrowKey = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key);
   if (arrowKey) {
     event.preventDefault();
     if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-      // Five percent of VLC's 0–256 raw volume range per key step.
       const volumeStep = Math.max(1, Math.round((Number(volume.max) - Number(volume.min)) * 0.05));
       adjustSliderFromArrow(volume, event.key === "ArrowUp" ? volumeStep : -volumeStep);
     } else {
-      // Seek in five-second steps; clamp at the current media boundaries.
       adjustSliderFromArrow(seek, event.key === "ArrowRight" ? 5 : -5);
     }
     return;
   }
 
-  if (event.repeat) return;
-  const key = event.key.toLowerCase();
-  if (key === "p") {
+  if (key === "p" || key === "n" || key === "f" || key === " ") {
+    if (event.repeat) return;
     event.preventDefault();
-    sendTransportCommand("pl_previous");
-  } else if (key === "n") {
+    if (key === "p") sendTransportCommand("pl_previous");
+    else if (key === "n") sendTransportCommand("pl_next");
+    else if (key === "f") sendTransportCommand("fullscreen");
+    else sendTransportCommand("pl_pause");
+    return;
+  }
+
+  // Any other printable key starts/continues playlist search without requiring a click.
+  if (event.key.length === 1) {
     event.preventDefault();
-    sendTransportCommand("pl_next");
-  } else if (key === "f") {
-    event.preventDefault();
-    sendTransportCommand("fullscreen");
-  } else if (key === " ") {
-    event.preventDefault();
-    sendTransportCommand("pl_pause");
+    const wasSearchFocused = document.activeElement === playlistSearch;
+    const start = wasSearchFocused ? playlistSearch.selectionStart : playlistSearch.value.length;
+    const end = wasSearchFocused ? playlistSearch.selectionEnd : playlistSearch.value.length;
+    playlistSearch.focus();
+    playlistSearch.setRangeText(event.key, start, end, "end");
+    playlistSearch.dispatchEvent(new Event("input", { bubbles: true }));
   }
 });
 

@@ -8,12 +8,13 @@
 
 ## Verify
 1. Open with Vite at `http://localhost:5173` while VLC's HTTP interface is available.
-2. Check desktop and phone widths: brand/status header, player card, playlist search, list, and internal scrolling should fit without overlap or clipping. On phones, confirm the featured track card stays above the list and the compact player dock remains fixed at the bottom without covering the last rows.
-3. Confirm title/subtitle, elapsed/duration, and volume update from status JSON.
-4. Test previous/play/pause/next/fullscreen controls, search, playlist click-to-play, seek, and volume.
-5. Test shortcuts: Space (play/pause), P (previous), N (next), F (fullscreen), arrows (seek/volume), and Ctrl/Cmd+K (search focus). Text input should not trigger transport keys.
-6. Switch dark/light themes and confirm the selected theme persists after reload.
-7. In DevTools Network, confirm status JSON uses the selected cadence and API calls remain routed through Vite's `/vlc` proxy.
+2. Check desktop and phone widths: header, player card, playlist toolbar, list, and internal scrolling should fit without overlap or clipping. On phones, confirm the compact player dock stays fixed at the bottom without covering the last rows.
+3. Confirm track name, elapsed/duration, volume, and current-row highlight update from status JSON.
+4. Search a partial name and verify matched text is highlighted. Type outside the field to start search; Ctrl/Cmd+X clears it; Ctrl/Cmd+K focuses/selects it.
+5. Test previous/play/pause/next/fullscreen controls, playlist click-to-play, seek, and volume.
+6. Test shortcuts: Space (play/pause), P (previous), N (next), F (fullscreen), arrows (seek/volume), and confirm shortcut keys do not accidentally enter search.
+7. Switch dark/light themes and confirm the selected theme persists after reload.
+8. In DevTools Network, confirm status JSON uses the selected cadence and API calls remain routed through Vite's `/vlc` proxy.
 
 ## Recovery
 The complete pre-redesign checkpoint is `v0.1.0-pre-redesign` (`docs/MILESTONES.md` and the companion recovery ZIP). Keep it intact until the redesign is verified and accepted.

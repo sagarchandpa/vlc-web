@@ -8,6 +8,9 @@
 - Keyboard shortcuts: Left/Right seek by 5 seconds; Up/Down adjust volume by 5% of VLC's 0–256 range (about 13 raw units). Holding an arrow key repeats adjustments and groups each brief hold into one slider command after key repeat pauses.
 - Arrow shortcuts are ignored in text/editable fields. On the seek or volume range controls, the same directional mappings are handled explicitly.
 - Polling responses do not move a slider thumb while that slider is being manipulated. After a command completes, one status fetch reconciles the display.
+- `currentplid` from each status response updates the highlighted playlist row as playback advances.
+- Search highlights every matching substring in visible playlist rows. Any printable key typed outside another input starts search immediately; P/N/F/Space and arrow shortcuts keep their transport meanings.
+- Ctrl/Cmd+X clears the search field and restores the full playlist.
 
 ## Verified VLC requests
 
@@ -19,6 +22,9 @@
 The app routes requests through `/vlc/requests/status.xml` and uses URL query encoding. Seek values are percentage strings; volume values are integer raw VLC units.
 
 ## Verification checklist
+- [ ] Confirm the current-row highlight follows changing `currentplid` during polling and transport commands.
+- [ ] Search a partial track name and confirm matching characters are highlighted.
+- [ ] Type a normal key outside the field and confirm it focuses/appends to search; Ctrl/Cmd+X clears it; existing shortcuts still work.
 - [ ] Drag and keyboard-adjust seek; verify the request's `val` matches the selected progress percentage.
 - [ ] Drag and keyboard-adjust volume; verify the request's `val` matches the selected raw volume integer.
 - [ ] Status refreshes during a drag do not move the active thumb unexpectedly.

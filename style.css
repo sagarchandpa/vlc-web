@@ -94,10 +94,12 @@ html[data-theme="light"] .playlist-search:focus-visible {
   background: #f5f6f8;
 }
 .track-list { flex: 1 1 auto; min-height: 0; margin: 0; padding: 8px; overflow-x: hidden; overflow-y: auto; list-style: none; overscroll-behavior: contain; scrollbar-color: #49515e #1a1d23; }
-.track-item { min-height: 44px; display: flex; align-items: center; overflow: hidden; padding: 7px 12px; border: 1px solid transparent; border-radius: 9px; color: #dce0e6; font-size: 13px; font-weight: 500; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.track-item { min-height: 44px; display: flex; align-items: center; overflow: hidden; padding: 7px 12px; border: 1px solid transparent; border-radius: 9px; color: #dce0e6; font-size: 13px; font-weight: 500; line-height: 1.35; cursor: pointer; }
+.track-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .track-item:hover { background: #232832; }
 .track-item:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -2px; }
 .track-item.current { border-color: #71461f; background: linear-gradient(90deg, #65370f88, #33271e66); color: #ffc078; }
+.track-match { border-radius: 3px; padding: 0 1px; background: #ff9d2940; color: #ffd18a; }
 .track-item[aria-busy="true"] { opacity: .62; }
 .track-item[hidden] { display: none; }
 /* Light theme keeps the same orange identity with brighter surfaces. */
@@ -126,6 +128,7 @@ html[data-theme="light"] .control-button.primary-control { color: #fff; backgrou
 html[data-theme="light"] .track-item { color: #313640; }
 html[data-theme="light"] .track-item:hover { background: #f1f3f6; }
 html[data-theme="light"] .track-item.current { border-color: #f5c58f; background: #fff0dd; color: #8a4a05; }
+html[data-theme="light"] .track-match { background: #ffcf8a; color: #5b3205; }
 @media (max-width: 760px) {
   .topbar { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 10px 14px; }
   .header-status { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
