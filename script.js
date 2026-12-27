@@ -13,6 +13,7 @@ const showCurrentTrackButton = document.querySelector("#show-current-track");
 const previousButton = document.querySelector("#previous");
 const playPauseButton = document.querySelector("#play-pause");
 const nextButton = document.querySelector("#next");
+const shuffleButton = document.querySelector("#shuffle-toggle");
 const fullscreenButton = document.querySelector("#fullscreen-toggle");
 const cropButton = document.querySelector("#crop-video");
 const appFullscreenButton = document.querySelector("#app-fullscreen-toggle");
@@ -49,6 +50,15 @@ function setCurrentPlaylistItem(currentId) {
   }
 }
 
+function updateShuffleControl(value) {
+  const normalized = String(value).trim().toLowerCase();
+  const enabled = value === true || value === 1 || normalized === "true" || normalized === "1";
+  const label = enabled ? "Disable shuffle" : "Enable shuffle";
+  shuffleButton.setAttribute("aria-pressed", String(enabled));
+  shuffleButton.setAttribute("aria-label", label);
+  shuffleButton.title = enabled ? "Shuffle on" : "Shuffle off";
+}
+
 function applyStatus(data) {
   const metadata = data.information?.category?.meta ?? {};
   const filename = metadata.filename || data.information?.title || "VLC is connected — no current media title";
@@ -83,6 +93,7 @@ function applyStatus(data) {
     volumeValue.value = "unavailable";
   }
 
+  if (data.random !== undefined) updateShuffleControl(data.random);
   connectionStatus.textContent = `Connected · ${state}`;
   connectionStatus.dataset.state = "connected";
 }
@@ -300,6 +311,8 @@ function applyTransportResponse(xml) {
   setCurrentPlaylistItem(currentId);
   const state = xml.querySelector("state")?.textContent?.trim();
   if (state) updatePlayPauseControl(state);
+  const random = xml.querySelector("random")?.textContent?.trim();
+  if (random !== undefined) updateShuffleControl(random);
   return currentId;
 }
 
@@ -307,7 +320,7 @@ let transportRequestInFlight = false;
 async function sendTransportCommand(command, extraParams = {}) {
   if (transportRequestInFlight) return;
   transportRequestInFlight = true;
-  for (const button of [previousButton, playPauseButton, nextButton, cropButton, fullscreenButton]) {
+  for (const button of [previousButton, playPauseButton, nextButton, shuffleButton, cropButton, fullscreenButton]) {
     button.setAttribute("aria-busy", "true");
   }
   try {
@@ -334,7 +347,7 @@ async function sendTransportCommand(command, extraParams = {}) {
     console.error(`Could not send VLC ${command} command:`, error);
   } finally {
     transportRequestInFlight = false;
-    for (const button of [previousButton, playPauseButton, nextButton, cropButton, fullscreenButton]) {
+    for (const button of [previousButton, playPauseButton, nextButton, shuffleButton, cropButton, fullscreenButton]) {
       button.removeAttribute("aria-busy");
     }
   }
@@ -580,6 +593,7 @@ window.addEventListener("keydown", (event) => {
 previousButton.addEventListener("click", () => sendTransportCommand("pl_previous"));
 playPauseButton.addEventListener("click", () => sendTransportCommand("pl_pause"));
 nextButton.addEventListener("click", () => sendTransportCommand("pl_next"));
+shuffleButton.addEventListener("click", () => sendTransportCommand("pl_random"));
 cropButton.addEventListener("click", () => sendTransportCommand("key", { val: "crop" }));
 
 fullscreenButton.addEventListener("click", () => sendTransportCommand("fullscreen"));

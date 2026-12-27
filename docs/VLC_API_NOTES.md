@@ -35,6 +35,10 @@ Observed in VLC's interface using GET requests to `status.xml`:
 
 The app sends these only after the corresponding user control is activated. It parses each command response to update the current track highlight; the `pl_pause` response also updates the play/pause icon. Separately, status.json refreshes on the user-configured 1/2/3 second cadence.
 
+Shuffle toggle (documented VLC HTTP command; not yet verified on this user's instance):
+- `GET /requests/status.xml?command=pl_random` toggles VLC random playback. The status API exposes a `random` state; the control reflects that state from status responses.
+- The shuffle button is desktop-only (hidden at viewport widths up to 760px).
+
 Fullscreen toggle, verified by the user:
 - `GET /requests/status.xml?command=fullscreen` returned HTTP 200.
 - The app calls this only from the fullscreen button or `F` shortcut. When returned XML has a `<fullscreen>` value, it informs the icon; otherwise the interface flips its local icon state after success.
