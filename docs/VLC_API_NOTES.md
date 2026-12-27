@@ -8,7 +8,7 @@ The app is served through Vite on port 5173. Its `/vlc` proxy targets VLC at `ht
 - Observed JSON includes `state`, `time`, `length`, `volume`, `currentplid`, and media information.
 - The app now fetches status once immediately, then repeats at a configurable 1, 2, or 3 second interval (2 seconds by default). The selected interval is stored in local storage. A completion-scheduled timeout prevents overlapping recurring calls.
 - The known fields `state`, `time`, `length`, `volume`, and media information drive the current UI.
-- Observed volume write: `GET /requests/status.xml?command=volume&val=97` returned `200 OK`. `val` is the raw integer value.
+- Observed volume write: `GET /requests/status.xml?command=volume&val=97` returned `200 OK`. VLC uses a raw integer scale of 0–512, where 256 is 100%; the UI slider spans 0–512 and displays percentage (`raw / 256 * 100`) while requests continue sending raw integers.
 - Observed seek write: `GET /requests/status.xml?command=seek&val=42%` returned `200 OK`. `val` is a percentage string. The app derives it from slider position divided by media duration and rounds to a whole percent.
 
 ## Playlist display API

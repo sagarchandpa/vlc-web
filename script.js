@@ -59,6 +59,10 @@ function setCurrentPlaylistItem(currentId) {
   }
 }
 
+function volumePercent(rawVolume) {
+  return Math.round((Number(rawVolume) / 256) * 100);
+}
+
 function updateShuffleControl(value) {
   const normalized = String(value).trim().toLowerCase();
   const enabled = value === true || value === 1 || normalized === "true" || normalized === "1";
@@ -94,8 +98,10 @@ function applyStatus(data) {
       setSliderFill(volume, Number(volume.max));
     }
     if (!isVolumeInteracting) {
-      volumeValue.textContent = String(rawVolume);
-      volumeValue.value = String(rawVolume);
+      const percentage = volumePercent(rawVolume);
+      volumeValue.textContent = `${percentage}%`;
+      volumeValue.value = `${percentage}%`;
+      volume.setAttribute("aria-valuetext", `${percentage} percent`);
     }
   } else {
     volumeValue.textContent = "unavailable";
@@ -175,8 +181,10 @@ seek.addEventListener("change", () => {
 volume.addEventListener("input", () => {
   isVolumeInteracting = true;
   const value = Math.round(Number(volume.value));
-  volumeValue.textContent = String(value);
-  volumeValue.value = String(value);
+  const percentage = volumePercent(value);
+  volumeValue.textContent = `${percentage}%`;
+  volumeValue.value = `${percentage}%`;
+  volume.setAttribute("aria-valuetext", `${percentage} percent`);
   setSliderFill(volume, Number(volume.max));
 });
 volume.addEventListener("change", () => {
@@ -566,7 +574,7 @@ window.addEventListener("keydown", (event) => {
   if (arrowKey && !event.altKey && !event.ctrlKey && !event.metaKey && (!isTyping || isSearchFocused)) {
     event.preventDefault();
     if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-      const volumeStep = Math.max(1, Math.round((Number(volume.max) - Number(volume.min)) * 0.05));
+      const volumeStep = Math.max(1, Math.round(256 * 0.05));
       adjustSliderFromArrow(volume, event.key === "ArrowUp" ? volumeStep : -volumeStep);
     } else {
       adjustSliderFromArrow(seek, event.key === "ArrowRight" ? 5 : -5);
