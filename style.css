@@ -79,8 +79,9 @@ button { color: inherit; }
 .playlist-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .playlist-toolbar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
 .playlist-heading { display: flex; align-items: center; min-width: 0; }
-.playlist-heading h1 { margin: 0 0 3px; color: #f1f2f5; font-size: 17px; font-weight: 650; }
-.playlist-status { color: var(--muted); font-size: 11px; }
+.playlist-heading > div { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.playlist-heading h1 { margin: 0; color: #f1f2f5; font-size: 17px; font-weight: 650; }
+.playlist-status { color: var(--muted); font-size: 11px; white-space: nowrap; }
 .playlist-search-wrap { width: min(400px, 48%); min-width: 0; }
 .playlist-search { width: 100%; height: 38px; padding: 0 12px; border: 1px solid #353b46; border-radius: 9px; outline: none; background: #20242c; color: var(--text); font-size: 13px; }
 .playlist-search::placeholder { color: #9098a5; }

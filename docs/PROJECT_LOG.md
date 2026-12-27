@@ -36,6 +36,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 23. Removed the full-width theme bar and moved its compact sun/moon toggle into the left-side tool rail, returning vertical space to the player and playlist.
 24. Removed the unused right-side grid gutter from desktop and responsive player layouts so the interface fills the available width.
 25. Began the `v0.1.0-pre-redesign` visual refresh: replace the VLC-clone chrome with a modern dark/orange responsive player and playlist, using a neutral generated-style artwork tile. Preserve the verified VLC API behavior and omit unsupported navigation/actions.
+26. Set the playlist heading and item count side by side on one row.
 
 ## Next
 Verify the refreshed desktop and mobile layouts, all player controls, live status polling, search, and playlist interactions. The archived `v0.1.0-pre-redesign` milestone remains the rollback point before this redesign.
