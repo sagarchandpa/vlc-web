@@ -28,6 +28,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 15. Removed the decorative volume speaker overlay and nonfunctional playlist tree disclosure chevrons; retained folder labels/icons.
 16. Removed the decorative root folder and “Playlist” heading rows from the playlist panel; track list/search remain the functional content.
 17. Removed the decorative per-track marker and reduced list indentation on desktop and mobile.
+18. Removed the redundant footer tagline so the player/playlist layout can use the freed viewport space.
 
 ## Next
 Verify the three transport controls and confirm Network shows no periodic status requests. Then choose the next interaction.
