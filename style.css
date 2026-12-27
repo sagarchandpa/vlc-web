@@ -9,11 +9,11 @@ button, input { font: inherit; }
 .side-tools:first-child { grid-column: 1; grid-row: 1; }
 .tool-button { width: 18px; height: 18px; padding: 0; border: 1px solid #d4d4d4; border-radius: 3px; background: linear-gradient(#fff, #e3e3e3); color: #d28a17; font-size: 13px; line-height: 16px; cursor: pointer; box-shadow: 0 1px 1px #bbb; }
 .tool-button:hover, .tool-button.active { background: #fff3d6; border-color: #e4b658; }
-.now-playing { position: relative; height: 82px; padding: 6px 12px 0; border-bottom: 1px solid #d8d8d8; }
+.now-playing { position: relative; height: 90px; padding: 6px 12px 0; border-bottom: 1px solid #d8d8d8; }
 .connection-status { position: absolute; top: 5px; right: 8px; max-width: 145px; overflow: hidden; color: #4e7b45; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .connection-status[data-state="error"] { color: #a33a2e; }
 .connection-status[data-state="connected"] { color: #398041; }
-.track-heading { text-align: center; line-height: 20px; height: 34px; overflow: hidden; }
+.track-heading { text-align: center; line-height: 20px; height: 40px; padding-right: 220px; overflow: hidden; }
 .track-title, .track-subtitle { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .track-title { font-size: 17px; }
 .track-subtitle { font-size: 16px; }
@@ -33,7 +33,7 @@ button, input { font: inherit; }
 #volume { width: 100%; height: 17px; --fill: 80%; }
 
 #volume-value { position: absolute; top: 21px; left: 40%; font-size: 16px; }
-.cone { width: 116px; height: 132px; flex: 0 0 116px; position: relative; align-self: center; margin-left: 1px; filter: drop-shadow(2px 3px 2px #999); }
+.cone { width: 116px; height: 132px; flex: 0 0 116px; position: relative; align-self: center; margin-left: 1px; filter: drop-shadow(2px 3px 2px #999); transform: scale(.55); transform-origin: center; }
 .cone-tip { position: absolute; top: 3px; left: 47px; width: 23px; height: 22px; background: linear-gradient(90deg, #d85200, #ff9b00 42%, #e15b00); border-radius: 50% 50% 2px 2px; }
 .cone-body { position: absolute; left: 23px; top: 18px; width: 72px; height: 105px; overflow: hidden; clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); background: linear-gradient(90deg, #dc5b00, #ff9200 42%, #ee6800 80%, #b84800); border-radius: 12px 12px 4px 4px; }
 .cone-body i, .cone-body b { position: absolute; display: block; left: -7px; width: 88px; height: 20px; background: linear-gradient(#fff, #dadada 68%, #a9a9a9); transform: rotate(-8deg); }
@@ -303,6 +303,7 @@ html[data-theme="light"] #poll-rate { border-color: #ccc; background: #fff; colo
   }
   .track-heading {
     height: 36px;
+    padding-right: 0;
     line-height: 18px;
   }
   .track-title { font-size: clamp(12px, 3.6vw, 15px); }
