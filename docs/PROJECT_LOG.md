@@ -24,6 +24,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 11. Enabled configurable status.json refresh at 1, 2, or 3 seconds (2 seconds default, persisted locally). Live status refreshes displayed progress and volume.
 12. Wired seek and volume sliders to user-observed VLC commands. Seek sends a rounded percentage; volume sends the raw integer. Changes commit on slider change/release, and status refresh reconciles afterward.
 13. Added arrow-key controls: Left/Right seek in 5-second steps; Up/Down adjust volume by 5% of VLC's raw range. Key repeat works and commands are grouped after the key pauses.
+14. Improved small-screen layout: status controls no longer overlap track metadata; transport and volume controls wrap into distinct responsive rows, with compact playlist spacing.
 
 ## Next
 Verify the three transport controls and confirm Network shows no periodic status requests. Then choose the next interaction.

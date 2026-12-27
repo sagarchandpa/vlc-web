@@ -20,6 +20,7 @@
 6. Drag and keyboard-adjust volume; verify `command=volume` uses the slider's integer value.
 7. Confirm an in-progress drag is not overwritten by polling, and that the next status response reconciles the values.
 8. Confirm remaining unimplemented controls stay inactive and only the playlist scrolls.
+9. Check a narrow phone viewport: status selector must not overlap title/subtitle, transport buttons and volume must fit without clipping, and playlist search/list must remain usable.
 
 ## Next
 Verify seeking and volume interaction before selecting the next feature. Inspect actual VLC requests before adding any further commands.

@@ -323,3 +323,71 @@ html[data-theme="light"] #poll-rate { border-color: #ccc; background: #fff; colo
   .status-tools { max-width: 58%; right: 5px; gap: 4px; }
   .connection-status { max-width: 92px; }
 }
+
+/* Small-screen layout: separate status, track metadata, transport, and volume rows. */
+@media (max-width: 600px) {
+  body { min-width: 0; }
+  .player-layout {
+    grid-template-columns: 22px minmax(0, 1fr) 22px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .player { min-width: 0; min-height: 0; }
+  .now-playing {
+    height: auto;
+    min-height: 112px;
+    padding: 30px 10px 8px;
+  }
+  .track-heading {
+    height: 36px;
+    line-height: 18px;
+  }
+  .track-title { font-size: clamp(12px, 3.6vw, 15px); }
+  .track-subtitle { font-size: clamp(11px, 3.3vw, 14px); }
+  .time-row { font-size: 14px; }
+  .seek-slider { margin-top: 5px; }
+  .control-row {
+    height: auto;
+    min-height: 88px;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: space-between;
+    gap: 7px 8px;
+    padding: 8px;
+  }
+  .transport-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .round-control {
+    width: clamp(27px, 8vw, 34px);
+    height: clamp(27px, 8vw, 34px);
+    line-height: 1;
+  }
+  .transport-icon { width: 19px; height: 19px; }
+  .film-control {
+    width: clamp(28px, 8vw, 34px);
+    height: clamp(32px, 9vw, 38px);
+    font-size: 29px;
+    line-height: 1;
+  }
+  .volume-control {
+    width: min(48%, 230px);
+    min-width: 112px;
+    margin: 0 2px 0 auto;
+    padding-bottom: 19px;
+  }
+  #volume-value { top: 20px; font-size: 13px; }
+  .cone { display: none; }
+  .playlist-panel { min-width: 0; }
+  .track-list { padding-left: 25px; }
+  .playlist-search-wrap { margin-left: 24px; }
+}
+
+@media (max-width: 370px) {
+  .player-layout { grid-template-columns: 19px minmax(0, 1fr) 19px; }
+  .control-row { padding: 7px 5px; }
+  .transport-controls { gap: 0; }
+  .playlist-search-label { display: none; }
+  .playlist-search-wrap { margin-left: 22px; }
+}
