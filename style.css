@@ -78,11 +78,8 @@ button { color: inherit; }
 #volume-value { min-width: 26px; color: #dce0e7; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; }
 .playlist-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .playlist-toolbar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-.playlist-heading { display: flex; align-items: center; min-width: 0; }
-.playlist-heading > div { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
-.playlist-heading h1 { margin: 0; color: #f1f2f5; font-size: 17px; font-weight: 650; }
-.playlist-status { color: var(--muted); font-size: 11px; white-space: nowrap; }
-.playlist-search-wrap { width: min(400px, 48%); min-width: 0; }
+.playlist-status { flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.playlist-search-wrap { flex: 0 1 400px; width: min(400px, 48%); min-width: 0; }
 .playlist-search { width: 100%; height: 38px; padding: 0 12px; border: 1px solid #353b46; border-radius: 9px; outline: none; background: #20242c; color: var(--text); font-size: 13px; }
 .playlist-search::placeholder { color: #9098a5; }
 .playlist-search:focus { border-color: #bf741d; box-shadow: 0 0 0 3px #ff8a001c; }
@@ -109,7 +106,7 @@ html[data-theme="light"] {
 html[data-theme="light"] body { background: var(--page); color: var(--text); }
 html[data-theme="light"] .topbar { background: #fff; }
 html[data-theme="light"] .player-card { border-color: var(--line); background: linear-gradient(145deg, #fff, #f8f9fb); }
-html[data-theme="light"] .track-title, html[data-theme="light"] .playlist-heading h1 { color: #20232a; }
+html[data-theme="light"] .track-title { color: #20232a; }
 html[data-theme="light"] .time-row, html[data-theme="light"] #volume-value { color: #4b5563; }
 html[data-theme="light"] #poll-rate, html[data-theme="light"] .theme-toggle, html[data-theme="light"] .playlist-search { border-color: #d7dbe2; background: #fff; color: #20232a; }
 html[data-theme="light"] .theme-toggle:hover { background: #fff7ed; border-color: #f0b46d; }
@@ -160,8 +157,6 @@ html[data-theme="light"] .track-item.current { border-color: #f5c58f; background
   .volume-label { display: none; }
   #volume-value { min-width: 21px; font-size: 10px; }
   .playlist-toolbar { align-items: stretch; flex-direction: column; gap: 9px; padding: 11px 12px; }
-  .playlist-heading { align-items: center; }
-  .playlist-heading h1 { font-size: 15px; }
   .playlist-search-wrap { width: 100%; }
   .playlist-search { height: 35px; font-size: 12px; }
   .track-list { padding: 5px; }
@@ -231,8 +226,8 @@ html[data-theme="light"] .track-item.current { border-color: #f5c58f; background
   .player-card .volume-control { width: 39%; min-width: 96px; gap: 6px; }
   .player-card .volume-label { display: none; }
   .playlist-panel { flex: 1 1 auto; min-height: 0; }
-  .playlist-toolbar { align-items: stretch; flex-direction: column; gap: 8px; padding: 11px 12px; }
-  .playlist-search-wrap { width: 100%; }
+  .playlist-toolbar { align-items: center; flex-direction: row; gap: 10px; padding: 11px 12px; }
+  .playlist-search-wrap { flex: 1 1 auto; width: auto; }
   .playlist-search { height: 36px; }
   .track-list { padding: 5px; }
   .track-item { min-height: 43px; padding: 7px 10px; font-size: 12px; }
