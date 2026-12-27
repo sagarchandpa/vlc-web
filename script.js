@@ -421,7 +421,8 @@ async function showCurrentTrackInPlaylist() {
       filterPlaylistRows();
     }
     setCurrentPlaylistItem(currentPlaylistId);
-    currentRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    currentRow.scrollIntoView({ block: "nearest" });
+    list.scrollTo({ left: 0, top: list.scrollTop, behavior: "smooth" });
   } finally {
     showCurrentTrackButton.removeAttribute("aria-busy");
   }
