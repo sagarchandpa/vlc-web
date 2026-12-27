@@ -47,6 +47,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 34. Removed the orange glow from focused playlist search; keep only a restrained neutral focus border for keyboard visibility.
 35. Removed the search field border/outline treatment on hover and focus; interaction feedback now comes from a subtle background shift only (with theme-appropriate colors).
 36. Search improvements: update the current-row highlight from polled status `currentplid`, highlight matched text, route non-shortcut printable keys into search, and support Ctrl/Cmd+X to clear.
+37. Removed the glow shadows from the primary play/pause button and header brand mark while preserving their solid accent fills.
 
 ## Next
 Verify the refreshed desktop and mobile layouts, all player controls, live status polling, search, and playlist interactions. The archived `v0.1.0-pre-redesign` milestone remains the rollback point before this redesign.
