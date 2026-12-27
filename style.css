@@ -181,14 +181,9 @@ html, body {
   min-width: 0;
   margin: 3px 2px 5px 39px;
 }
-.playlist-search-label {
-  color: #b9c0ca;
-  font-size: 12px;
-  white-space: nowrap;
-}
 .playlist-search {
-  width: min(280px, 48%);
-  min-width: 110px;
+  width: min(420px, 100%);
+  min-width: 0;
   height: 27px;
   padding: 3px 9px;
   border: 1px solid #454b55;
@@ -200,23 +195,11 @@ html, body {
 }
 .playlist-search::placeholder { color: #9da5b1; }
 .playlist-search:focus { border-color: #f6b94d; box-shadow: 0 0 0 2px rgb(246 185 77 / 20%); }
-.search-shortcut {
-  padding: 2px 5px;
-  border: 1px solid #4a515c;
-  border-radius: 4px;
-  color: #aeb6c2;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10px;
-  white-space: nowrap;
-}
-html[data-theme="light"] .playlist-search-label { color: #555; }
 html[data-theme="light"] .playlist-search { border-color: #ccc; background: #fff; color: #252525; }
 html[data-theme="light"] .playlist-search::placeholder { color: #777; }
-html[data-theme="light"] .search-shortcut { border-color: #ccc; color: #666; }
 @media (max-width: 470px) {
-  .playlist-search-wrap { gap: 4px; margin-left: 30px; }
-  .playlist-search-label { font-size: 11px; }
-  .playlist-search { width: 42%; min-width: 90px; }
+  .playlist-search-wrap { gap: 4px; margin-left: 22px; }
+  .playlist-search { width: 100%; min-width: 0; }
 }
 
 .transport-icon {
@@ -364,6 +347,5 @@ html[data-theme="light"] #poll-rate { border-color: #ccc; background: #fff; colo
   .player-layout { grid-template-columns: 19px minmax(0, 1fr) 19px; }
   .control-row { padding: 7px 5px; }
   .transport-controls { gap: 0; }
-  .playlist-search-label { display: none; }
   .playlist-search-wrap { margin-left: 22px; }
 }

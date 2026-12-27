@@ -30,6 +30,7 @@ Build a separate VLC-inspired web interface powered by VLC's HTTP interface. Wor
 17. Removed the decorative per-track marker and reduced list indentation on desktop and mobile.
 18. Removed the redundant footer tagline so the player/playlist layout can use the freed viewport space.
 19. Removed nonfunctional eject, stop, shuffle, and video-view controls. On phones, the remaining working transport controls and volume slider now share a compact row.
+20. Simplified playlist search: removed the external “Search tracks” label and Ctrl K badge; moved the shortcut hint into the input placeholder and preserved an accessible input label.
 
 ## Next
 Verify the three transport controls and confirm Network shows no periodic status requests. Then choose the next interaction.
