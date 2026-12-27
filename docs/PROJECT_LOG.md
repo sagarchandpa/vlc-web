@@ -65,3 +65,9 @@ Verify the refreshed desktop and mobile layouts, all player controls, live statu
 - The request follows VLC's documented `key-crop` hotkey identifier and the HTTP Lua interface's `key` command. This has not yet been tested against the user's VLC version/configuration; use the button or `C` and report whether VLC cycles its crop modes.
 - `C` does not trigger while typing into an input/search, preserving text entry behavior.
 - Follow-up correction: the HTTP Lua handler prepends `key-` to `val`; the parameter must therefore be `crop`, not `key-crop`. Sending `key-crop` formed the invalid hotkey name `key-key-crop`. Updated the button and `C` shortcut to send `val=crop`.
+
+## VLC interface visibility test
+- Added an experimental transport control that alternates the HTTP hotkey actions `intf-hide` and `intf-show` (`command=key&val=...`).
+- This tests VLC's separate show/hide interface hotkeys; it does not claim to toggle the desktop Qt "Minimal Interface" menu action bound to Ctrl+H. VLC window/interface behavior depends on the active VLC UI and version.
+- Expanded the interface test button to cycle through candidate action strings `intf-show`, `intf-hide`, `intf-toggle`, `minimal-view`, and `minimal-interface`. Only the first two are documented hotkey names; the rest are deliberate exploratory probes, and HTTP 200 does not establish that VLC recognized an action.
+- Removed the experimental interface/minimal-view test button, its icon, and its JavaScript probes at the user's request because it caused horizontal scrolling. Crop cycling remains in place.
